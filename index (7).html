@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTec Digital Gatepass — From Leave Application to Verified Exit</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{sistec:{blue:'#0A2E7A',royal:'#1353D6',navy:'#071A4D',sky:'#EAF2FF',light:'#F5F8FF'}},fontFamily:{display:['Plus Jakarta Sans','sans-serif'],body:['Inter','sans-serif']}}}}
+</script>
+<style>
+*{font-family:'Inter',sans-serif} h1,h2,h3,.font-display{font-family:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth} body{background:#F5F8FF;color:#0f2340}
+::-webkit-scrollbar{width:8px;height:8px} ::-webkit-scrollbar-thumb{background:#c7d6f5;border-radius:99px}
+.glass{background:rgba(255,255,255,.92);backdrop-filter:blur(14px)}
+.card{background:#fff;border:1px solid #e2eafc;border-radius:20px;box-shadow:0 8px 30px rgba(10,46,122,.06)}
+.btn-primary{background:#0A2E7A;color:#fff;font-weight:700;border-radius:12px;padding:.85rem 1.5rem;transition:.25s;box-shadow:0 10px 25px rgba(10,46,122,.25)}
+.btn-primary:hover{background:#1353D6;transform:translateY(-1px)} .btn-primary:active{transform:scale(.98)}
+.btn-green{background:#15803d;color:#fff;font-weight:700;border-radius:12px;padding:.85rem 1.4rem;transition:.2s} .btn-green:hover{background:#16a34a}
+.btn-outline{border:2px solid #0A2E7A;color:#0A2E7A;font-weight:700;border-radius:12px;padding:.8rem 1.4rem;transition:.2s;background:#fff} .btn-outline:hover{background:#EAF2FF}
+.input{width:100%;border:1.5px solid #dbe6fb;border-radius:12px;padding:.8rem 1rem;background:#fff;outline:none;transition:.2s} .input:focus{border-color:#1353D6;box-shadow:0 0 0 4px #EAF2FF}
+.label{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:#334155;text-transform:uppercase;margin-bottom:.4rem;display:block}
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .7rem;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.03em}
+.b-pending{background:#FEF3C7;color:#92400E} .b-approved{background:#DCFCE7;color:#166534} .b-rejected{background:#FEE2E2;color:#991B1B} .b-cancelled{background:#E2E8F0;color:#475569} .b-expired{background:#FFEDD5;color:#9A3412} .b-exit{background:#DBEAFE;color:#1E40AF} .b-valid{background:#15803D;color:#fff}
+.navlink{font-weight:600;color:#1e3a5f;padding:.5rem .9rem;border-radius:10px;transition:.2s} .navlink:hover{background:#EAF2FF;color:#0A2E7A}
+.hero-grad{background:radial-gradient(1000px 500px at 85% -10%,#2b62d6 0%,transparent 60%),radial-gradient(700px 400px at -10% 20%,#cfe1ff 0%,transparent 55%),linear-gradient(180deg,#fff 0%,#EAF2FF 100%)}
+.gatepass{background:linear-gradient(160deg,#071A4D,#0A2E7A 55%,#1353D6);color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 25px 50px rgba(7,26,77,.35)}
+.reveal{opacity:0;transform:translateY(22px);transition:all .7s ease} .reveal.in{opacity:1;transform:none}
+.step-num{width:52px;height:52px;border-radius:16px;background:#0A2E7A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;flex-shrink:0}
+.sidebar-item{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;padding:.75rem 1rem;border-radius:12px;font-weight:600;color:#334155;transition:.2s} .sidebar-item:hover{background:#EAF2FF} .sidebar-item.active{background:#0A2E7A;color:#fff}
+.scan-frame{border:3px dashed #1353D6;border-radius:20px;position:relative;background:#071A4D;overflow:hidden}
+.scan-line{position:absolute;left:8%;right:8%;height:3px;background:#22c55e;box-shadow:0 0 14px #22c55e;animation:scan 2s infinite alternate}
+@keyframes scan{from{top:12%}to{top:86%}} @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}} .floaty{animation:floaty 5s ease-in-out infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}100%{box-shadow:0 0 0 10px rgba(34,197,94,0)}} .live-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;animation:pulseDot 1.5s infinite}
+.toast{background:#071A4D;color:#fff;padding:.9rem 1.2rem;border-radius:14px;box-shadow:0 15px 30px rgba(0,0,0,.25);font-weight:600;font-size:.9rem;max-width:360px}
+.tab-btn{padding:.6rem 1rem;border-radius:99px;font-weight:700;font-size:.9rem;transition:.2s} .tab-btn.active{background:#0A2E7A;color:#fff}
+.prog{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden} .prog>div{height:100%;background:#15803D;border-radius:99px}
+details summary{cursor:pointer;list-style:none} details summary::-webkit-details-marker{display:none}
+
+/* ===== v3 POLISH + MULTI-PORTAL ===== */
+body{background:#F3F7FF}
+#appView{background:radial-gradient(900px 420px at 100% -10%,#dbe8ff 0,transparent 60%),#F5F8FF}
+#appView>header{background:linear-gradient(90deg,#071A4D,#0A2E7A 70%,#0f3fa0);backdrop-filter:blur(10px)}
+.card{transition:box-shadow .25s,transform .25s}.card:hover{box-shadow:0 16px 42px rgba(10,46,122,.11)}
+.side-h{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:#64748b;text-transform:uppercase;padding:.2rem .6rem;margin-bottom:.4rem}
+.pitem{display:flex;align-items:center;gap:.7rem;width:100%;padding:.6rem .7rem;border-radius:14px;border:1.5px solid #e2eafc;background:#fff;color:#1e3a5f;transition:.2s}
+.pitem:hover{border-color:#1353D6;transform:translateX(2px)}
+.pitem.on{background:linear-gradient(135deg,#0A2E7A,#1353D6);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(19,83,214,.3)}
+.pi{width:36px;height:36px;border-radius:11px;background:#EAF2FF;display:grid;place-items:center;font-size:1.15rem;flex-shrink:0}.on .pi{background:rgba(255,255,255,.18)}
+.pdot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2);flex-shrink:0}.pdot.off{background:#cbd5e1;box-shadow:none}
+.pbadge{background:#ef4444;color:#fff;font-size:.68rem;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:inline-grid;place-items:center;padding:0 6px;animation:pop .35s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.portal-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:0 1rem .75rem;max-width:1400px;margin:0 auto}
+.pcell{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.5rem .25rem;border-radius:14px;background:rgba(255,255,255,.1);color:#cfe0ff;font-weight:700;font-size:.72rem;transition:.2s}
+.pcell.on{background:#fff;color:#0A2E7A}.pcell .pi{background:transparent;width:auto;height:auto;font-size:1.2rem}
+.pcell .pdot{position:absolute;top:7px;left:8px;width:7px;height:7px}.pcell .pbadge{position:absolute;top:3px;right:6px}
+.live-pill{align-items:center;gap:.45rem;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#bbf7d0;font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:.35rem .7rem;border-radius:99px}
+.live-toast{display:flex;gap:.75rem;cursor:pointer;border-left:4px solid #22c55e;animation:slideIn .4s}
+.lt-ic{font-size:1.4rem}.lt-h{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#86efac;font-weight:800}.lt-m{font-size:.85rem;font-weight:600}
+@keyframes slideIn{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+#appMain.anim>*{animation:panelIn .35s ease both}@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sidebar-item{position:relative}.sidebar-item .pbadge{margin-left:auto}
+.live-note{background:#EAF2FF;border-radius:14px;padding:.75rem;font-size:.72rem;color:#475569}
+.rgrole{position:relative;display:flex;flex-direction:column;align-items:center;gap:.15rem;text-align:center;padding:.75rem .4rem;border:1.5px solid #dbe6fb;border-radius:14px;cursor:pointer;transition:.2s;background:#fff}
+.rgrole input{position:absolute;opacity:0;pointer-events:none}.rgrole b{font-size:.82rem}.rgrole small{font-size:.65rem;color:#64748b}
+.rgrole:hover{border-color:#1353D6}
+.rgrole:has(input:checked){border-color:#1353D6;background:#EAF2FF;box-shadow:0 0 0 3px #dbe8ff}
+.rgrole:has(input:checked)::after{content:'✓';position:absolute;top:5px;right:8px;color:#1353D6;font-weight:800}
+.notif-row{display:flex;gap:.8rem;padding:.9rem 1rem;border-bottom:1px solid #eef3ff;border-left:4px solid transparent}
+.notif-row.new{background:#F0F6FF;border-left-color:#1353D6;border-radius:0 12px 12px 0}
+.notif-ic{width:38px;height:38px;border-radius:12px;background:#EAF2FF;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+.dept-note{border-radius:14px;padding:.75rem 1rem;font-size:.85rem;margin-bottom:1rem}.dept-note.ok{background:#EAF2FF;border:1px solid #bfd6ff;color:#0A2E7A}.dept-note.warn{background:#FFF7E6;border:1px solid #fcd38a;color:#7a4a00}
+#appView{--pc:#1353D6;--pc2:#0A2E7A}
+#appView[data-portal=faculty]{--pc:#7C3AED;--pc2:#4C1D95}
+#appView[data-portal=guard]{--pc:#0F766E;--pc2:#134E4A}
+#appView>header{background:linear-gradient(90deg,var(--pc2),var(--pc))!important}
+.sidebar-item.active{background:linear-gradient(135deg,var(--pc2),var(--pc))!important;color:#fff!important}
+.pitem.on{background:linear-gradient(135deg,var(--pc2),var(--pc))}
+.pcard{display:flex;gap:.75rem;align-items:center;padding:.8rem;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--pc2),var(--pc));box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.rgsec{border:1.5px solid #bfd6ff;border-radius:16px;padding:1rem;background:#fff}.rgsec.f{border-color:#c4b5fd}.rgsec.g{border-color:#99f6e4}
+.rgsec-h{font-weight:800;font-size:.85rem;margin-bottom:.75rem;color:#0A2E7A}
+.cam-wrap video{width:100%;border-radius:14px;display:block;background:#000}
+</style>
+</head>
+<body>
+
+<!-- ============ TOASTS ============ -->
+<div id="toasts" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3"></div>
+
+<!-- ============ LANDING VIEW ============ -->
+<div id="landingView">
+  <!-- Utility bar -->
+  <div class="bg-sistec-navy text-white text-xs md:text-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <p class="font-semibold tracking-wide">SISTec &nbsp;•&nbsp; Gandhi Nagar &amp; Ratibad, Bhopal &nbsp;•&nbsp; Engineering | Management | Pharmacy</p>
+      <p class="flex items-center gap-2"><span class="live-dot"></span> Official Digital Initiative &nbsp;•&nbsp; www.sistec.ac.in</p>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 glass border-b border-blue-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="https://www.designarena.ai/u/a188a143-dc1f-4cc8-ae16-10b2a4bd1469" alt="SISTec Logo" class="h-12 md:h-14 w-auto object-contain bg-white rounded-lg p-1 border border-blue-100">
+        <div class="leading-tight">
+          <p class="font-display font-800 font-extrabold text-sistec-blue text-lg md:text-xl">SISTec <span class="text-sistec-royal">Digital Gatepass</span></p>
+          <p class="text-[11px] font-bold tracking-widest text-slate-500">FROM LEAVE APPLICATION TO VERIFIED EXIT</p>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-1 text-sm">
+        <a class="navlink" href="#home">Home</a><a class="navlink" href="#vision">Our Vision</a><a class="navlink" href="#features">Features</a><a class="navlink" href="#how">How It Works</a><a class="navlink" href="#portals">Portals</a><a class="navlink" href="#about">About</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button onclick="openAuth('login')" class="hidden sm:inline-flex btn-outline !py-2.5 text-sm">Login</button>
+        <button onclick="openAuth('register-student')" class="btn-primary !py-2.5 text-sm">Get Started</button>
+        <button id="mobileMenuBtn" class="lg:hidden w-11 h-11 grid place-items-center rounded-xl border border-blue-200 text-xl">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-blue-100 bg-white px-4 py-4 flex flex-col gap-1">
+      <a class="navlink" href="#home">Home</a><a class="navlink" href="#vision">Our Vision</a><a class="navlink" href="#features">Features</a><a class="navlink" href="#how">How It Works</a><a class="navlink" href="#portals">Portals</a><a class="navlink" href="#about">About</a>
+      <button onclick="openAuth('login')" class="btn-outline mt-2">Login</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero-grad overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 pt-10 pb-16 md:pt-16 md:pb-24 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal in">
+        <div class="inline-flex items-center gap-2 bg-white border border-blue-200 rounded-full px-3 py-1.5 text-xs font-extrabold text-sistec-blue shadow-sm">● SISTEC DIGITAL GATEPASS <span class="text-slate-400 font-semibold">| Replacing paper leave slips</span></div>
+        <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.05] text-sistec-navy">A Smarter Way to Manage <span class="text-sistec-royal">Campus Gatepasses.</span></h1>
+        <p class="mt-5 text-lg text-slate-600 leading-relaxed max-w-xl">Students apply for half-day leave digitally. Authorised TG / HOD faculty approve from anywhere. Security guards verify identity and QR instantly at the gate. <strong class="text-sistec-blue">Every application tracked. Every approval verified. Every exit recorded.</strong></p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button onclick="openAuth('register-student')" class="btn-primary text-base">Get Started →</button>
+          <button onclick="openAuth('login')" class="btn-outline text-base">Login to Portal</button>
+          <a href="#how" class="inline-flex items-center font-bold text-sistec-blue px-2 py-3">▶ See How It Works</a>
+        </div>
+        <div class="mt-8 grid grid-cols-3 gap-3 max-w-lg">
+          <div class="bg-white rounded-2xl border border-blue-100 p-3 text-center"><p class="font-extrabold text-sistec-blue text-xl">30 min</p><p class="text-[11px] font-bold text-slate-500">Validity after approval</p></div>
+          <div class="bg-white rounded-2xl border border-blue-100 p-3 text-center"><p class="font-extrabold text-sistec-blue text-xl">1 QR</p><p class="text-[11px] font-bold text-slate-500">Unique per application</p></div>
+          <div class="bg-white rounded-2xl border border-blue-100 p-3 text-center"><p class="font-extrabold text-sistec-blue text-xl">3 Roles</p><p class="text-[11px] font-bold text-slate-500">Student • Faculty • Guard</p></div>
+        </div>
+        <div class="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex gap-2"><span>ℹ️</span><p><strong>System status:</strong> Student self-registration is active on this device. Faculty &amp; Guard access is institutional-authorisation only — no public registration for those roles. Multi-device backend sync is <strong>not yet configured</strong>; data is stored in this browser until the institution connects a server.</p></div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="relative reveal in">
+        <div class="absolute -top-4 -right-2 bg-white rounded-2xl shadow-xl border border-blue-100 px-4 py-3 z-20 floaty flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-green-100 grid place-items-center text-lg">✓</div>
+          <div><p class="text-xs font-extrabold text-green-700">VALID — VERIFIED</p><p class="text-[11px] text-slate-500">Photo matched • Within 30 min</p></div>
+        </div>
+        <!-- Gatepass card -->
+        <div class="gatepass p-5 md:p-6 relative z-10">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2"><img src="https://www.designarena.ai/u/a188a143-dc1f-4cc8-ae16-10b2a4bd1469" class="h-10 bg-white rounded-md p-0.5" alt="SISTec"><div><p class="font-extrabold text-sm leading-none">SISTec Digital Gatepass</p><p class="text-[10px] opacity-80 tracking-widest mt-1">GANDHI NAGAR &amp; RATIBAD, BHOPAL</p></div></div>
+            <span class="badge b-approved">● APPROVED</span>
+          </div>
+          <div class="mt-5 flex gap-4">
+            <div class="w-20 h-24 rounded-xl bg-white/15 border border-white/30 grid place-items-center text-center shrink-0"><div><div class="text-3xl">🎓</div><p class="text-[9px] font-bold mt-1 px-1">STUDENT PHOTO<br><span class="font-normal opacity-80">(registered)</span></p></div></div>
+            <div class="flex-1 text-sm space-y-1.5">
+              <p class="font-extrabold text-base">Student Name</p><p class="opacity-90">Enrollment • Dept • Semester</p><p class="opacity-90">Reason for leave</p>
+              <div class="pt-2 border-t border-white/20 text-xs space-y-1"><p>Approved by: <b>TG / HOD Name &amp; Designation</b></p><p>Approved: <b>Date &amp; Time</b> • Expires: <b>+30 min</b></p></div>
+            </div>
+            <div class="bg-white p-2 rounded-xl shrink-0 self-start"><div id="heroQR" class="w-[76px] h-[76px]"></div><p class="text-[8px] text-sistec-navy font-extrabold text-center mt-1">UNIQUE QR</p></div>
+          </div>
+          <div class="mt-4 bg-white/10 rounded-xl p-3 flex items-center justify-between"><span class="text-xs font-bold tracking-widest">REMAINING VALIDITY</span><span id="heroCountdown" class="font-mono font-extrabold text-xl">29:59</span></div>
+          <p class="mt-3 text-[10px] opacity-70">Illustrative layout only — real gatepasses use your registered photograph, genuine approval data and a unique non-reusable QR token.</p>
+        </div>
+        <!-- Guard card -->
+        <div class="card mt-4 p-4 flex items-center gap-4 relative z-10">
+          <div class="w-14 h-14 rounded-2xl bg-sistec-blue text-white grid place-items-center text-2xl">🛡️</div>
+          <div class="flex-1"><p class="font-extrabold text-sistec-navy">Security Guard Verification</p><p class="text-sm text-slate-500">Scan QR → Compare photo → Confirm exit. Scanning alone never records exit.</p></div>
+          <span class="badge b-valid">STEP 7 ✓</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section id="vision" class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+    <div class="grid lg:grid-cols-5 gap-10 items-center">
+      <div class="lg:col-span-3 reveal">
+        <p class="text-sistec-royal font-extrabold tracking-widest text-sm">OUR VISION</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-sistec-navy mt-2 leading-tight">One connected platform. From leave application to verified exit.</h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">SISTec Digital Gatepass replaces the traditional paper-based student leave process with a digital, secure, transparent and accountable system. No running after physical signatures. No lost slips. No unverified exits.</p>
+        <div class="grid sm:grid-cols-3 gap-4 mt-7">
+          <div class="card p-5"><div class="text-2xl">🔒</div><h3 class="font-extrabold mt-2">Secure</h3><p class="text-sm text-slate-500 mt-1">Role-based access. Students see only their records; faculty see only assigned / department records.</p></div>
+          <div class="card p-5"><div class="text-2xl">👁️</div><h3 class="font-extrabold mt-2">Transparent</h3><p class="text-sm text-slate-500 mt-1">Every approval records who approved and the exact date &amp; time. Nothing is anonymous.</p></div>
+          <div class="card p-5"><div class="text-2xl">🧾</div><h3 class="font-extrabold mt-2">Accountable</h3><p class="text-sm text-slate-500 mt-1">Exits record exact time and the guard who confirmed them. History is preserved and never becomes valid again.</p></div>
+        </div>
+      </div>
+      <div class="lg:col-span-2 reveal">
+        <div class="rounded-3xl overflow-hidden shadow-2xl border border-blue-100">
+          <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=900&auto=format&fit=crop&q=60" alt="Campus" class="w-full h-64 object-cover">
+          <div class="bg-sistec-navy text-white p-5"><p class="font-display font-bold text-lg">“From Leave Application to Verified Exit — One Connected Campus System.”</p><p class="text-sm opacity-80 mt-2">SISTec • Gandhi Nagar &amp; Ratibad, Bhopal • Engineering | Management | Pharmacy</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMS -->
+  <section class="bg-white border-y border-blue-100 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto reveal"><p class="text-red-600 font-extrabold tracking-widest text-sm">THE PROBLEM</p><h2 class="text-3xl md:text-4xl font-extrabold text-sistec-navy mt-2">Why paper leave slips fail the campus</h2><p class="text-slate-500 mt-3">The old process was slow, easy to lose, and impossible to verify at the gate.</p></div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+        <div class="card p-6 reveal"><div class="text-3xl">✍️</div><h3 class="font-extrabold mt-3">Signature chasing</h3><p class="text-sm text-slate-500 mt-2">Students run between offices for physical signatures, delaying genuine half-day leave.</p></div>
+        <div class="card p-6 reveal"><div class="text-3xl">📄</div><h3 class="font-extrabold mt-3">Lost &amp; unverifiable slips</h3><p class="text-sm text-slate-500 mt-2">Paper slips can be lost, copied or reused. Guards cannot verify authenticity or expiry.</p></div>
+        <div class="card p-6 reveal"><div class="text-3xl">🕐</div><h3 class="font-extrabold mt-3">No time accountability</h3><p class="text-sm text-slate-500 mt-2">No reliable record of when approval happened or when the student actually exited.</p></div>
+        <div class="card p-6 reveal"><div class="text-3xl">❓</div><h3 class="font-extrabold mt-3">No identity check</h3><p class="text-sm text-slate-500 mt-2">A slip alone does not prove the person at the gate is the student who applied.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS 8 STEPS -->
+  <section id="how" class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+    <div class="text-center max-w-2xl mx-auto reveal"><p class="text-sistec-royal font-extrabold tracking-widest text-sm">HOW IT WORKS</p><h2 class="text-3xl md:text-4xl font-extrabold text-sistec-navy mt-2">The complete eight-step workflow</h2><p class="text-slate-500 mt-3">Click any step to see what happens — and what the system prevents.</p></div>
+    <div class="grid lg:grid-cols-3 gap-8 mt-10">
+      <div class="lg:col-span-2 grid sm:grid-cols-2 gap-4" id="stepsGrid"></div>
+      <div class="card p-6 reveal lg:sticky lg:top-28 h-fit">
+        <p class="text-xs font-extrabold tracking-widest text-sistec-royal">STEP DETAIL</p>
+        <h3 id="stepTitle" class="font-extrabold text-xl text-sistec-navy mt-2">1. Student Applies</h3>
+        <p id="stepDesc" class="text-slate-600 text-sm leading-relaxed mt-3"></p>
+        <div class="mt-4 bg-sistec-sky rounded-xl p-3 text-sm"><p class="font-bold text-sistec-blue">System safeguard</p><p id="stepSafe" class="text-slate-600 mt-1"></p></div>
+        <div class="mt-5 bg-amber-50 border border-amber-200 rounded-xl p-4"><p class="font-extrabold text-amber-900 text-sm">⏱️ The 30-Minute Rule</p><p class="text-sm text-amber-800 mt-1">Validity starts <b>immediately after final approval</b>. If the student does not exit within 30 minutes, the pass becomes <b>EXPIRED</b> and cannot authorise an exit. A new application is required.</p><p class="font-mono font-extrabold text-2xl text-sistec-navy mt-2" id="stepCountdown">30:00</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="bg-sistec-navy text-white py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto reveal"><p class="text-blue-300 font-extrabold tracking-widest text-sm">FEATURES</p><h2 class="text-3xl md:text-4xl font-extrabold mt-2">Built for students, faculty and the gate</h2></div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-6 reveal"><div class="text-3xl">📝</div><h3 class="font-extrabold text-lg mt-3">Digital Applications</h3><p class="text-blue-100 text-sm mt-2">Apply for half-day leave in under a minute with date, time and reason. No paper, no signature queue.</p></div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-6 reveal"><div class="text-3xl">✅</div><h3 class="font-extrabold text-lg mt-3">Faculty Approvals</h3><p class="text-blue-100 text-sm mt-2">TG / HOD review with student photo, enrollment, branch, semester and reason — approve or reject with a recorded timestamp.</p></div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-6 reveal"><div class="text-3xl">▦</div><h3 class="font-extrabold text-lg mt-3">QR Verification</h3><p class="text-blue-100 text-sm mt-2">A unique, non-reusable QR is generated per application only after approval. Guards scan it at the gate.</p></div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-6 reveal"><div class="text-3xl">📸</div><h3 class="font-extrabold text-lg mt-3">Photograph Matching</h3><p class="text-blue-100 text-sm mt-2">The guard compares the registered photograph with the person physically present before confirming exit.</p></div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-6 reveal"><div class="text-3xl">⏳</div><h3 class="font-extrabold text-lg mt-3">Automatic Expiry</h3><p class="text-blue-100 text-sm mt-2">Visible countdown from approval. After 30 minutes the pass auto-expires and can never authorise an exit.</p></div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-6 reveal"><div class="text-3xl">🕘</div><h3 class="font-extrabold text-lg mt-3">Activity History</h3><p class="text-blue-100 text-sm mt-2">Applications, approvals, rejections, expiries, scans and exits — each with timestamp and responsible user.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTALS -->
+  <section id="portals" class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+    <div class="text-center reveal"><p class="text-sistec-royal font-extrabold tracking-widest text-sm">PORTALS</p><h2 class="text-3xl md:text-4xl font-extrabold text-sistec-navy mt-2">Separate portals. Role-based access only.</h2>
+      <div class="inline-flex bg-white border border-blue-200 rounded-full p-1 mt-6"><button class="tab-btn active" onclick="switchPortalTab('student',this)">🎓 Student &amp; Faculty</button><button class="tab-btn" onclick="switchPortalTab('guard',this)">🛡️ Security Guard</button></div>
+    </div>
+    <div id="portalStudent" class="grid lg:grid-cols-2 gap-6 mt-8">
+      <div class="card p-7 reveal"><div class="flex items-center gap-3"><span class="text-4xl">🎓</span><div><h3 class="font-extrabold text-xl text-sistec-navy">Student Portal</h3><span class="badge b-approved">Self-Registration Open</span></div></div><ul class="mt-5 space-y-3 text-slate-600 text-sm"><li>✓ Register with enrollment, department, semester, college email &amp; photograph</li><li>✓ Apply for leave and track Pending → Approved → Expired / Exit Completed</li><li>✓ View QR gatepass with live 30-minute countdown</li><li>✓ See full application &amp; exit history</li></ul><button onclick="openAuth('register-student')" class="btn-primary mt-6 w-full">Create Student Account</button></div>
+      <div class="card p-7 reveal"><div class="flex items-center gap-3"><span class="text-4xl">👩‍🏫</span><div><h3 class="font-extrabold text-xl text-sistec-navy">TG / HOD Faculty Portal</h3><span class="badge b-pending">Institutional Authorisation Only</span></div></div><ul class="mt-5 space-y-3 text-slate-600 text-sm"><li>✓ Review pending applications for assigned / department students</li><li>✓ Verify student identity &amp; photograph before gatepass access</li><li>✓ Approve / Reject — decision, name &amp; timestamp recorded</li><li>✕ No public self-registration for faculty privileges</li></ul><button onclick="openAuth('register-inst')" class="btn-outline mt-6 w-full">Institutional Registration</button></div>
+    </div>
+    <div id="portalGuard" class="hidden mt-8">
+      <div class="card p-7 md:p-10 reveal grid lg:grid-cols-2 gap-8 items-center">
+        <div><div class="flex items-center gap-3"><span class="text-4xl">🛡️</span><h3 class="font-extrabold text-2xl text-sistec-navy">Security Guard Portal</h3></div><p class="text-slate-600 mt-4 leading-relaxed">A separate, restricted portal designed for the college gate — large scan area, big confirmation controls, and unambiguous results: <b class="text-green-700">VALID</b>, <b class="text-orange-700">EXPIRED</b>, <b class="text-blue-700">ALREADY USED</b>, <b class="text-slate-600">CANCELLED</b>, <b class="text-red-700">INVALID</b>.</p><ul class="mt-4 space-y-2 text-sm text-slate-600"><li>✓ Scan QR (camera, image upload, or manual token)</li><li>✓ Compare registered photo with the person present</li><li>✓ <strong>Only</strong> after pressing CONFIRM EXIT is the exit recorded</li><li>✕ An already-used QR can never authorise another exit</li></ul></div>
+        <div class="scan-frame p-6 text-white text-center"><div class="scan-line"></div><div class="text-6xl py-6">▦</div><p class="font-extrabold">QR SCANNER</p><p class="text-sm opacity-80">Camera • Image • Manual token entry</p><button onclick="openAuth('login-guard')" class="mt-5 bg-white text-sistec-navy font-extrabold px-6 py-3 rounded-xl w-full">Open Guard Portal →</button></div>
+      </div>
+    </div>
+
+    <!-- Roles / Access -->
+    <div class="grid md:grid-cols-3 gap-5 mt-10">
+      <div class="bg-white rounded-2xl border-2 border-green-200 p-6 reveal"><p class="badge b-approved">PUBLIC</p><h3 class="font-extrabold mt-3 text-lg">A. Student</h3><p class="text-sm text-slate-500 mt-2">Genuine self-registration with photograph. Identity is verified by authorised faculty before official gatepass access is enabled. Students can never approve their own leave.</p></div>
+      <div class="bg-white rounded-2xl border-2 border-amber-200 p-6 reveal"><p class="badge b-pending">RESTRICTED</p><h3 class="font-extrabold mt-3 text-lg">B. Teacher Guardian / HOD</h3><p class="text-sm text-slate-500 mt-2">Accounts are created or authorised by the institution only. No faculty privileges through ordinary public registration. Access is limited to assigned / department records.</p></div>
+      <div class="bg-white rounded-2xl border-2 border-red-200 p-6 reveal"><p class="badge b-rejected">RESTRICTED</p><h3 class="font-extrabold mt-3 text-lg">C. Security Guard</h3><p class="text-sm text-slate-500 mt-2">Separate restricted portal. Guard accounts are also institutionally authorised. Guards see only scan &amp; exit records they personally handled.</p></div>
+    </div>
+  </section>
+
+  <!-- SECURITY PILLARS -->
+  <section class="max-w-7xl mx-auto px-4 pb-16">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="card p-6 text-center reveal"><div class="text-3xl">🔐</div><p class="font-extrabold mt-2">Security</p><p class="text-xs text-slate-500 mt-1">Salted password hashing, role-based dashboards, unique QR tokens</p></div>
+      <div class="card p-6 text-center reveal"><div class="text-3xl">🔍</div><p class="font-extrabold mt-2">Transparency</p><p class="text-xs text-slate-500 mt-1">Approver name, designation &amp; exact approval time on every pass</p></div>
+      <div class="card p-6 text-center reveal"><div class="text-3xl">⚡</div><p class="font-extrabold mt-2">Convenience</p><p class="text-xs text-slate-500 mt-1">Half-day leave without physical signature chasing</p></div>
+      <div class="card p-6 text-center reveal"><div class="text-3xl">📋</div><p class="font-extrabold mt-2">Accountability</p><p class="text-xs text-slate-500 mt-1">Exit time + guard identity recorded for every confirmed exit</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-7xl mx-auto px-4 pb-20">
+    <div class="rounded-3xl bg-gradient-to-br from-sistec-navy to-sistec-royal text-white p-8 md:p-12 text-center shadow-2xl reveal">
+      <img src="https://www.designarena.ai/u/a188a143-dc1f-4cc8-ae16-10b2a4bd1469" class="h-14 mx-auto bg-white rounded-xl p-1" alt="SISTec">
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-5">Ready to go paperless?</h2>
+      <p class="text-blue-100 mt-3 max-w-xl mx-auto">Create your genuine student account, get verified by your TG / HOD, and experience a gatepass that is tracked, verified and recorded — end to end.</p>
+      <div class="flex flex-wrap justify-center gap-3 mt-7"><button onclick="openAuth('register-student')" class="bg-white text-sistec-navy font-extrabold px-7 py-3.5 rounded-xl">Get Started</button><button onclick="openAuth('login')" class="border-2 border-white/60 font-extrabold px-7 py-3.5 rounded-xl">Login</button></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="about" class="bg-sistec-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-4 gap-8">
+      <div class="md:col-span-2"><div class="flex items-center gap-3"><img src="https://www.designarena.ai/u/a188a143-dc1f-4cc8-ae16-10b2a4bd1469" class="h-12 bg-white rounded-lg p-1" alt="SISTec"><div><p class="font-extrabold">SISTec Digital Gatepass</p><p class="text-xs text-blue-200">Gandhi Nagar &amp; Ratibad, Bhopal</p></div></div><p class="text-sm text-blue-100 mt-4 max-w-md">An official digital student-leave and gatepass management initiative for SISTec, Gandhi Nagar &amp; Ratibad, Bhopal. Engineering | Management | Pharmacy • www.sistec.ac.in</p><p class="text-xs text-blue-200 mt-3" id="footerConfig">Institution contact: <span id="footerContact">Not yet configured — institution-specific settings are configurable until verified details are provided.</span></p></div>
+      <div><p class="font-extrabold mb-3">Portals</p><ul class="space-y-2 text-sm text-blue-100"><li><button onclick="openAuth('login')" class="hover:text-white">Student Login</button></li><li><button onclick="openAuth('login-faculty')" class="hover:text-white">Faculty Login</button></li><li><button onclick="openAuth('login-guard')" class="hover:text-white">Security Guard Login</button></li><li><button onclick="openAuth('register-student')" class="hover:text-white">Student Registration</button></li></ul></div>
+      <div><p class="font-extrabold mb-3">System</p><ul class="space-y-2 text-sm text-blue-100"><li>Data storage: This browser device</li><li>Multi-device backend: Not yet configured</li><li>Faculty / Guard: Authorisation only</li><li>QR validity: 30 minutes post-approval</li></ul></div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-blue-200 px-4">© <span id="year"></span> SISTec Digital Gatepass • Every application tracked. Every approval verified. Every exit recorded. • No fake records are created by this system — every account, application and exit shown in the portals was genuinely created by a user.</div>
+  </footer>
+</div>
+
+<!-- ============ AUTH VIEW ============ -->
+<div id="authView" class="hidden min-h-screen bg-sistec-light">
+  <div class="grid lg:grid-cols-2 min-h-screen">
+    <div class="hidden lg:flex flex-col justify-between bg-sistec-navy text-white p-10">
+      <button onclick="showLanding()" class="self-start bg-white/10 px-4 py-2 rounded-xl font-bold text-sm">← Back to Home</button>
+      <div><img src="https://www.designarena.ai/u/a188a143-dc1f-4cc8-ae16-10b2a4bd1469" class="h-20 bg-white rounded-xl p-2" alt="SISTec"><h2 class="text-4xl font-extrabold mt-6 leading-tight">Secure access to<br>SISTec Digital Gatepass</h2><p class="text-blue-100 mt-4 leading-relaxed">Students register with their genuine details and photograph. Faculty and guards access their portals only through institutional authorisation. Every login is tied to a real account you created — there are no pre-created or demo accounts.</p>
+      <div class="mt-8 space-y-3 text-sm"><p class="bg-white/10 rounded-xl p-3">🎓 <b>Student:</b> Self-registration with enrollment &amp; photo. Verification by TG/HOD required.</p><p class="bg-white/10 rounded-xl p-3">👩‍🏫 <b>Faculty (TG/HOD):</b> Institutional authorisation only.</p><p class="bg-white/10 rounded-xl p-3">🛡️ <b>Security Guard:</b> Restricted portal, institutionally authorised only.</p></div></div>
+      <p class="text-xs text-blue-200">Passwords are stored only as salted hashes on this device. Production deployment requires a secure institutional backend — not yet configured.</p>
+    </div>
+    <div class="p-4 md:p-10 overflow-y-auto">
+      <div class="max-w-lg mx-auto">
+        <div class="flex lg:hidden items-center justify-between mb-5"><img src="https://www.designarena.ai/u/a188a143-dc1f-4cc8-ae16-10b2a4bd1469" class="h-12 bg-white rounded-lg p-1 border" alt="SISTec"><button onclick="showLanding()" class="btn-outline !py-2 text-sm">← Home</button></div>
+        <div class="card p-6 md:p-8">
+          <div class="flex flex-wrap gap-2 bg-sistec-sky rounded-full p-1" id="authTabs">
+            <button data-tab="login" onclick="setAuthTab('login')" class="tab-btn active flex-1">Login</button>
+            <button data-tab="register-student" onclick="setAuthTab('register-student')" class="tab-btn flex-1">Student Register</button>
+            <button data-tab="register-inst" onclick="setAuthTab('register-inst')" class="tab-btn flex-1">Faculty / Guard</button>
+          </div>
+          <div id="authError" class="hidden mt-4 bg-red-50 border border-red-200 text-red-800 text-sm rounded-xl p-3"></div>
+          <div id="authSuccess" class="hidden mt-4 bg-green-50 border border-green-200 text-green-800 text-sm rounded-xl p-3"></div>
+
+          <!-- LOGIN -->
+          <form id="loginForm" class="mt-6 space-y-4" onsubmit="handleLogin(event)">
+            <h3 class="font-extrabold text-2xl text-sistec-navy">Welcome back</h3><p class="text-sm text-slate-500">Login with the account <b>you</b> genuinely created.</p>
+            <div><label class="label">I am logging in as</label><select id="loginRole" class="input"><option value="student">🎓 Student</option><option value="faculty">👩‍🏫 Faculty (TG / HOD)</option><option value="guard">🛡️ Security Guard</option></select></div>
+            <div><label class="label">Registered Email</label><input id="loginEmail" type="email" required class="input" placeholder="you@sistec.ac.in"></div>
+            <div><label class="label">Password</label><input id="loginPassword" type="password" required class="input" placeholder="••••••••"></div>
+            <button class="btn-primary w-full">Login →</button>
+            <p class="text-xs text-slate-500 text-center">No account yet? Students: use <b>Student Register</b>. Faculty / Guards: use <b>Faculty / Guard</b> with institutional authorisation.</p>
+          </form>
+
+          <!-- STUDENT REGISTER -->
+          <form id="studentRegForm" class="mt-6 space-y-4 hidden" onsubmit="handleStudentRegister(event)">
+            <h3 class="font-extrabold text-2xl text-sistec-navy">Student Registration</h3><p class="text-sm text-slate-500">Create your genuine account. Your identity will be verified by your TG / HOD using your photograph and enrollment number before official gatepass access is enabled.</p>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2"><label class="label">Full Name *</label><input id="srName" required class="input" placeholder="As per college records"></div>
+              <div><label class="label">Enrollment No. *</label><input id="srEnrollment" required class="input" placeholder="e.g. 0123AB4567"></div>
+              <div><label class="label">Department *</label><select id="srDept" required class="input"><option value="">Select</option><option>CSE</option><option>IT</option><option>EC</option><option>ME</option><option>CE</option><option>EE</option><option>MBA</option><option>B.Pharm</option><option>Other</option></select></div>
+              <div><label class="label">Semester *</label><select id="srSem" required class="input"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+              <div><label class="label">College Email *</label><input id="srEmail" type="email" required class="input" placeholder="you@sistec.ac.in"></div>
+              <div class="sm:col-span-2"><label class="label">Password * <span class="normal-case font-normal">(min 8 characters)</span></label><input id="srPassword" type="password" required minlength="8" class="input" placeholder="Create a strong password"></div>
+              <div class="sm:col-span-2"><label class="label">Student Photograph *</label><div class="flex items-center gap-4"><img id="srPhotoPreview" class="w-20 h-24 object-cover rounded-xl border border-blue-200 bg-sistec-sky grid place-items-center" alt=""><div><input id="srPhoto" type="file" accept="image/*" required class="text-sm"><p class="text-xs text-slate-500 mt-2">A clear recent photo is required for gate verification. It will be compared with you at the gate.</p></div></div></div>
+            </div>
+            <button class="btn-primary w-full">Create My Student Account</button>
+            <p class="text-xs text-slate-500">By registering you agree that the details and photograph are genuine. False information may be rejected during TG/HOD verification.</p>
+          </form>
+
+          <!-- INSTITUTIONAL REGISTER -->
+          <form id="instRegForm" class="mt-6 space-y-4 hidden" onsubmit="handleInstRegister(event)">
+            <h3 class="font-extrabold text-2xl text-sistec-navy">Faculty / Guard Registration</h3>
+            <div id="foundingBanner" class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-900"></div>
+            <div><label class="label">Role (institutionally authorised only)</label><select id="irRole" required class="input" onchange="toggleInstFields()"><option value="faculty">👩‍🏫 Faculty — Teacher Guardian / HOD</option><option value="guard">🛡️ Security Guard</option></select></div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2"><label class="label">Full Name *</label><input id="irName" required class="input" placeholder="Your full name"></div>
+              <div><label class="label">Official Email *</label><input id="irEmail" type="email" required class="input" placeholder="you@sistec.ac.in"></div>
+              <div><label class="label">Password *</label><input id="irPassword" type="password" required minlength="8" class="input" placeholder="Min 8 characters"></div>
+              <div id="irDeptWrap"><label class="label">Department *</label><select id="irDept" class="input"><option>CSE</option><option>IT</option><option>EC</option><option>ME</option><option>CE</option><option>EE</option><option>MBA</option><option>B.Pharm</option><option>Other</option></select></div>
+              <div id="irDesigWrap"><label class="label">Designation *</label><select id="irDesig" class="input"><option>Teacher Guardian (TG)</option><option>HOD</option><option>Faculty</option></select></div>
+              <div class="sm:col-span-2"><label class="label">Photograph <span class="normal-case">(recommended for identification)</span></label><div class="flex items-center gap-4"><img id="irPhotoPreview" class="w-16 h-20 object-cover rounded-xl border bg-sistec-sky" alt=""><input id="irPhoto" type="file" accept="image/*" class="text-sm"></div></div>
+              <div class="sm:col-span-2" id="inviteWrap"><label class="label">Institutional Invite Code *</label><input id="irInvite" class="input font-mono" placeholder="Code generated by an authorised faculty member"><p class="text-xs text-slate-500 mt-1">Public self-registration for faculty / guard roles is not allowed. Ask an authorised faculty member to generate an invite code from their dashboard.</p></div>
+            </div>
+            <button class="btn-primary w-full">Create Authorised Account</button>
+          </form>
+        </div>
+        <p class="text-xs text-slate-500 mt-4 text-center">Data is stored in this browser (localStorage) and persists after logout on this device. Multi-device / server sync is <b>not yet configured</b> and will be connected by the institution for production use.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP VIEW ============ -->
+<div id="appView" class="hidden min-h-screen bg-sistec-light">
+  <header class="bg-sistec-navy text-white sticky top-0 z-40 shadow-lg">
+    <div class="max-w-[1400px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3"><img src="https://www.designarena.ai/u/a188a143-dc1f-4cc8-ae16-10b2a4bd1469" class="h-11 bg-white rounded-lg p-1" alt="SISTec"><div><p class="font-extrabold leading-none">SISTec Digital Gatepass</p><p id="appRoleLabel" class="text-[11px] text-blue-200 tracking-widest mt-1">DASHBOARD</p></div></div>
+      <div class="flex items-center gap-3"><div id="appUserChip" class="hidden sm:flex items-center gap-2 bg-white/10 rounded-full pl-1 pr-3 py-1"></div><button onclick="logout()" class="bg-white text-sistec-navy font-extrabold px-4 py-2 rounded-xl text-sm">Logout</button><button id="appMenuBtn" class="lg:hidden w-10 h-10 grid place-items-center rounded-xl bg-white/10 text-xl">☰</button></div>
+    </div>
+  </header>
+  <div class="max-w-[1400px] mx-auto px-4 py-6 grid lg:grid-cols-[260px_1fr] gap-6">
+    <aside id="appSidebar" class="hidden lg:block"><div class="card p-3 sticky top-24" id="sidebarMenu"></div></aside>
+    <main id="appMain" class="min-w-0"></main>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div id="modalWrap" class="hidden fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this)closeModal()">
+  <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 md:p-8" id="modalContent"></div>
+</div>
+
+<script>
+/* ================= STORAGE & UTILS ================= */
+const DB={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=> 'id_'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const tokenGen=()=> 'GP-'+Math.random().toString(36).slice(2,8).toUpperCase()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+const VALIDITY_MS=30*60*1000;
+const fmtDT=ts=> ts? new Date(ts).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—';
+const fmtD=ts=> ts? new Date(ts).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.remove(),4000)}
+function getUsers(){return DB.get('sistec_users',[])} function saveUsers(u){DB.set('sistec_users',u)}
+function getApps(){return DB.get('sistec_apps',[])} function saveApps(a){DB.set('sistec_apps',a)}
+function getLogs(){return DB.get('sistec_logs',[])} function saveLogs(l){DB.set('sistec_logs',l)}
+function getInvites(){return DB.get('sistec_invites',[])} function saveInvites(i){DB.set('sistec_invites',i)}
+function getConfig(){return DB.get('sistec_config',{contact:''})} function saveConfig(c){DB.set('sistec_config',c)}
+function currentUser(){const sid=DB.get('sistec_session',null); if(!sid) return null; return getUsers().find(u=>u.id===sid)||null}
+async function hashPw(pw,salt){const enc=new TextEncoder().encode(salt+':'+pw);const buf=await crypto.subtle.digest('SHA-256',enc);return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function addLog(user,action,details,appId){const logs=getLogs();logs.unshift({id:uid(),userId:user?.id||null,userName:user?.name||'System',role:user?.role||'system',action,details,appId:appId||null,at:Date.now()});saveLogs(logs.slice(0,500))}
+function notify(userId,msg){const logs=getLogs();logs.unshift({id:uid(),userId,userName:'System',role:'notification',action:'Notification',details:msg,appId:null,at:Date.now(),isNotif:true});saveLogs(logs.slice(0,500))}
+function statusBadge(s){const map={PENDING:'b-pending',APPROVED:'b-approved',REJECTED:'b-rejected',CANCELLED:'b-cancelled',EXPIRED:'b-expired',EXIT_COMPLETED:'b-exit'};const label={PENDING:'⏳ PENDING',APPROVED:'✓ APPROVED',REJECTED:'✕ REJECTED',CANCELLED:'⊘ CANCELLED',EXPIRED:'⌛ EXPIRED',EXIT_COMPLETED:'✓ EXIT COMPLETED'};return `<span class="badge ${map[s]||'b-cancelled'}">${label[s]||s}</span>`}
+function avatarHTML(u,size){size=size||'w-14 h-14'; if(u?.photo) return `<img src="${u.photo}" class="${size} object-cover rounded-xl border border-blue-100" alt="Photo">`; const initials=(u?.name||'?').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase(); return `<div class="${size} rounded-xl bg-sistec-blue text-white grid place-items-center font-extrabold">${esc(initials)}</div>`}
+function compressPhoto(file,cb){const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const max=400;const scale=Math.min(1,max/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};img.src=e.target.result};r.readAsDataURL(file)}
+function checkExpiries(){let apps=getApps(),changed=false;const now=Date.now();apps.forEach(a=>{if(a.status==='APPROVED'&&a.expiresAt&&now>a.expiresAt){a.status='EXPIRED';a.history.push({at:now,by:'System',msg:'Gatepass automatically EXPIRED — 30-minute validity ended without exit'});changed=true;notify(a.studentId,`Your gatepass for ${fmtD(a.leaveDate)} has EXPIRED. Please apply again.`)}});if(changed)saveApps(apps);return changed}
+function remainText(a){if(!a.expiresAt)return'';const ms=a.expiresAt-Date.now();if(ms<=0)return'00:00';const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+/* ================= LANDING ================= */
+document.getElementById('year').textContent=new Date().getFullYear();
+$('mobileMenuBtn').onclick=()=>$('mobileMenu').classList.toggle('hidden');
+const steps=[
+ {t:'Student Applies',d:'The student selects the leave date, time window and reason, and submits digitally from their own dashboard. The request is forwarded to their authorised TG / HOD according to the institution process.',s:'Students cannot approve their own applications or modify an approved gatepass.'},
+ {t:'TG / HOD Reviews',d:'Authorised faculty open the application with the student’s registered photo, enrollment, branch and semester, then approve or reject. Only assigned / department records are visible.',s:'Faculty access is role-based — no public self-assignment of TG/HOD privileges.'},
+ {t:'Approval Recorded',d:'On approval, the system records exactly who approved it, their designation, and the date & time. This information appears on the gatepass and in history.',s:'Every decision preserves its responsible user and timestamp.'},
+ {t:'QR Gatepass Generated',d:'Once all required approvals are complete, a unique QR gatepass is generated for that specific application, showing photo, details, reason and approval information.',s:'QR codes are unique per application and must not be reusable.'},
+ {t:'30-Minute Validity Starts',d:'The 30-minute validity period starts immediately after final approval, with a visible countdown on the student’s gatepass.',s:'If the student does not exit within 30 minutes, the pass auto-expires and cannot authorise an exit.'},
+ {t:'Guard Scans QR',d:'At the gate, the guard opens the scanner and scans the student’s QR (camera or image). The system checks the token against real records.',s:'Scanning alone NEVER marks an exit as completed.'},
+ {t:'Identity & Photo Match',d:'The guard compares the registered photograph and details with the person physically present, and checks VALID / EXPIRED / ALREADY USED / CANCELLED / INVALID status.',s:'An already-used QR can never authorise another exit.'},
+ {t:'Exit Recorded',d:'Only after the guard presses CONFIRM EXIT does the system record the exit — with exact exit time and the guard’s identity. History is preserved forever.',s:'Expired or used passes may be viewed for history but never become valid again.'},
+];
+function renderSteps(){$('stepsGrid').innerHTML=steps.map((s,i)=>`<button onclick="selectStep(${i})" class="card p-5 text-left hover:border-sistec-royal transition reveal in ${i===currentStep?'!border-sistec-royal ring-4 ring-blue-100':''}"><div class="flex items-start gap-4"><div class="step-num">${i+1}</div><div><h3 class="font-extrabold text-sistec-navy">${s.t}</h3><p class="text-sm text-slate-500 mt-1 line-clamp-2">${s.d}</p></div></div></button>`).join('')}
+let currentStep=0;
+function selectStep(i){currentStep=i;$('stepTitle').textContent=(i+1)+'. '+steps[i].t;$('stepDesc').textContent=steps[i].d;$('stepSafe').textContent=steps[i].s;renderSteps()}
+function switchPortalTab(which,btn){document.querySelectorAll('#portals .tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$('portalStudent').classList.toggle('hidden',which!=='student');$('portalGuard').classList.toggle('hidden',which!=='guard')}
+renderSteps();selectStep(0);
+(function(){const el=$('heroQR'); if(el&&window.QRCode){new QRCode(el,{text:'SISTEC-ILLUSTRATIVE-GATEPASS-LAYOUT-NOT-A-REAL-PASS',width:76,height:76,colorDark:'#071A4D',colorLight:'#ffffff'})}})();
+(function(){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el))})();
+setInterval(()=>{const h=$('heroCountdown');if(h){const s=1800-(Math.floor(Date.now()/1000)%1800);h.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}const sc=$('stepCountdown');if(sc){const s=1800-(Math.floor(Date.now()/1000)%1800);sc.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}},1000);
+
+/* ================= VIEW SWITCHING ================= */
+function showLanding(){$('authView').classList.add('hidden');$('appView').classList.add('hidden');$('landingView').classList.remove('hidden');window.scrollTo({top:0})}
+function openAuth(tab){$('landingView').classList.add('hidden');$('appView').classList.add('hidden');$('authView').classList.remove('hidden');window.scrollTo({top:0});setAuthTab(tab||'login')}
+function setAuthTab(tab){
+  document.querySelectorAll('#authTabs .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('loginForm').classList.toggle('hidden',tab!=='login'&&tab!=='login-faculty'&&tab!=='login-guard');
+  $('studentRegForm').classList.toggle('hidden',tab!=='register-student');
+  $('instRegForm').classList.toggle('hidden',tab!=='register-inst');
+  if(tab==='login-faculty')$('loginRole').value='faculty';
+  if(tab==='login-guard')$('loginRole').value='guard';
+  if(tab==='login')$('loginRole').value='student';
+  authMsg('','');
+  const instUsers=getUsers().filter(u=>u.role!=='student');
+  const fb=$('foundingBanner');
+  if(instUsers.length===0){fb.innerHTML='<b>Founding institutional setup:</b> No faculty/guard accounts exist on this system yet. The first institutional account created here becomes a genuine, authorised founding account (created by a real person with their own details). After that, additional faculty/guard accounts require an invite code from an authorised user.';$('inviteWrap').style.display='none'}
+  else{fb.innerHTML='<b>Institutional authorisation required.</b> Faculty and guard accounts can only be created with a valid invite code generated by an already-authorised faculty member. Public self-registration for these roles is disabled.';$('inviteWrap').style.display='block'}
+  toggleInstFields();
+}
+function authMsg(err,ok){$('authError').classList.toggle('hidden',!err);$('authError').textContent=err||'';$('authSuccess').classList.toggle('hidden',!ok);$('authSuccess').textContent=ok||''}
+function toggleInstFields(){const r=$('irRole').value;const isGuard=r==='guard';$('irDeptWrap').style.opacity=isGuard?.45:1;$('irDesigWrap').style.opacity=isGuard?.45:1;$('irDept').disabled=isGuard;$('irDesig').disabled=isGuard}
+let srPhotoData='',irPhotoData='';
+$('srPhoto')?.addEventListener('change',e=>{if(e.target.files[0])compressPhoto(e.target.files[0],d=>{srPhotoData=d;$('srPhotoPreview').src=d})});
+$('irPhoto')?.addEventListener('change',e=>{if(e.target.files[0])compressPhoto(e.target.files[0],d=>{irPhotoData=d;$('irPhotoPreview').src=d})});
+
+/* ================= AUTH ACTIONS ================= */
+async function handleStudentRegister(ev){ev.preventDefault();authMsg('','');
+  const name=$('srName').value.trim(),enr=$('srEnrollment').value.trim().toUpperCase(),dept=$('srDept').value,sem=$('srSem').value,email=$('srEmail').value.trim().toLowerCase(),pw=$('srPassword').value;
+  if(!name||!enr||!dept||!sem||!email||!pw)return authMsg('Please fill all required fields.');
+  if(!srPhotoData)return authMsg('Student photograph is required for gate verification.');
+  if(pw.length<8)return authMsg('Password must be at least 8 characters.');
+  const users=getUsers();
+  if(users.some(u=>u.email===email))return authMsg('An account with this email already exists. Please login instead.');
+  if(users.some(u=>u.role==='student'&&u.enrollment===enr))return authMsg('An account with this enrollment number already exists.');
+  const salt=uid();const hash=await hashPw(pw,salt);
+  const user={id:uid(),role:'student',name,enrollment:enr,dept,sem,email,salt,hash,photo:srPhotoData,verified:false,verifiedBy:null,verifiedAt:null,createdAt:Date.now()};
+  users.push(user);saveUsers(users);addLog(user,'Account Created',`Student account created for ${name} (${enr}, ${dept} Sem ${sem}). Identity verification pending.`);
+  authMsg('',`Account created successfully for ${name}. Your identity verification is pending — your TG/HOD will verify your photograph & enrollment. Redirecting to login…`);
+  setTimeout(()=>setAuthTab('login'),1600);
+}
+async function handleInstRegister(ev){ev.preventDefault();authMsg('','');
+  const role=$('irRole').value,name=$('irName').value.trim(),email=$('irEmail').value.trim().toLowerCase(),pw=$('irPassword').value,dept=$('irDept').value,desig=$('irDesig').value,invite=$('irInvite').value.trim().toUpperCase();
+  if(!name||!email||!pw)return authMsg('Please fill required fields.');
+  if(pw.length<8)return authMsg('Password must be at least 8 characters.');
+  const users=getUsers();if(users.some(u=>u.email===email))return authMsg('An account with this email already exists.');
+  const instUsers=users.filter(u=>u.role!=='student');
+  let founding=false;
+  if(instUsers.length>0){
+    if(!invite)return authMsg('Institutional invite code is required. Public self-registration for faculty/guard is not allowed.');
+    const invites=getInvites();const inv=invites.find(i=>i.code===invite&&!i.used);
+    if(!inv)return authMsg('Invalid or already-used invite code. Ask an authorised faculty member to generate a new code.');
+    if(inv.role!==role)return authMsg(`This invite code is for role "${inv.role}", not "${role}".`);
+    inv.used=true;inv.usedBy=email;inv.usedAt=Date.now();saveInvites(invites);
+  } else founding=true;
+  const salt=uid();const hash=await hashPw(pw,salt);
+  const user={id:uid(),role,name,enrollment:'—',dept:role==='guard'?'Security':dept,sem:'—',email,salt,hash,photo:irPhotoData||'',designation:role==='guard'?'Security Guard':desig,verified:true,founding,createdAt:Date.now()};
+  users.push(user);saveUsers(users);addLog(user,'Institutional Account Created',`${role==='guard'?'Security Guard':'Faculty'} account created for ${name}${founding?' (founding institutional account)':''}.`);
+  authMsg('',`Authorised ${role} account created for ${name}. Please login with your credentials.`);
+  setTimeout(()=>setAuthTab('login'),1600);
+}
+async function handleLogin(ev){ev.preventDefault();authMsg('','');
+  const role=$('loginRole').value,email=$('loginEmail').value.trim().toLowerCase(),pw=$('loginPassword').value;
+  const user=getUsers().find(u=>u.email===email);
+  if(!user)return authMsg('No account found with this email. Please register first (students) or contact the institution (faculty/guards).');
+  if(user.role!==role)return authMsg(`This account is registered as "${user.role}", not "${role}". Please select the correct portal role.`);
+  const hash=await hashPw(pw,user.salt);
+  if(hash!==user.hash)return authMsg('Incorrect password. Please try again.');
+  DB.set('sistec_session',user.id);addLog(user,'Login',`${user.name} logged in as ${user.role}.`);
+  enterApp(user);
+}
+function logout(){const u=currentUser();if(u)addLog(u,'Logout',`${u.name} logged out.`);DB.set('sistec_session',null);showLanding();toast('Logged out successfully.')}
+function enterApp(user){checkExpiries();$('landingView').classList.add('hidden');$('authView').classList.add('hidden');$('appView').classList.remove('hidden');
+  $('appRoleLabel').textContent=(user.role==='student'?'STUDENT PORTAL':user.role==='faculty'?'FACULTY PORTAL (TG / HOD)':'SECURITY GUARD PORTAL');
+  $('appUserChip').innerHTML=`${avatarHTML(user,'w-8 h-8 !rounded-full')}<span class="text-sm font-bold">${esc(user.name)}</span><span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-extrabold">${user.role.toUpperCase()}</span>`;
+  renderSidebar(user);renderAppMain(user);window.scrollTo({top:0});
+}
+$('appMenuBtn').onclick=()=>$('appSidebar').classList.toggle('hidden');
+
+/* ================= SIDEBAR / PANELS ================= */
+let currentPanel='dashboard';
+function renderSidebar(user){
+  const items=user.role==='student'?[['dashboard','🏠','Dashboard'],['apply','📝','Apply for Leave'],['gatepasses','▦','My Gatepasses'],['history','🕘','History'],['notifications','🔔','Notifications'],['profile','👤','Profile Settings']]
+  :user.role==='faculty'?[['dashboard','🏠','Dashboard'],['pending','⏳','Pending Applications'],['reviewed','✅','Reviewed'],['verify','🪪','Verify Students'],['invites','🔑','Invite Codes'],['activity','📋','Activity & Settings']]
+  :[['scanner','▦','QR Scanner'],['exits','🚪','My Exit Records'],['scans','🔍','Scan History'],['profile','👤','Profile']];
+  $('sidebarMenu').innerHTML=items.map(([k,ic,l])=>`<button class="sidebar-item ${currentPanel===k?'active':''}" onclick="setPanel('${k}')"><span>${ic}</span>${l}</button>`).join('')+`<div class="mt-4 bg-sistec-sky rounded-xl p-3 text-xs text-slate-600"><b>Storage note:</b> Records persist in this browser after logout. Server / multi-device sync is not yet configured.</div>`;
+}
+function setPanel(p){currentPanel=p;renderSidebar(currentUser());renderAppMain(currentUser());$('appSidebar').classList.add('hidden');if(window.innerWidth>=1024)$('appSidebar').classList.remove('hidden')}
+function renderAppMain(user){checkExpiries();const m=$('appMain');
+  if(user.role==='student')return renderStudent(user,m);
+  if(user.role==='faculty')return renderFaculty(user,m);
+  return renderGuard(user,m);
+}
+
+/* ================= STUDENT ================= */
+function studentApps(uid_){return getApps().filter(a=>a.studentId===uid_)}
+function renderStudent(user,m){
+  const apps=studentApps(user.id);
+  const active=apps.find(a=>['PENDING','APPROVED'].includes(a.status));
+  const approved=apps.find(a=>a.status==='APPROVED');
+  const notifs=getLogs().filter(l=>l.userId===user.id).slice(0,8);
+  if(currentPanel==='dashboard'){
+    m.innerHTML=`
+    <div class="card p-6 flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+      ${avatarHTML(user,'w-24 h-28')}
+      <div class="flex-1"><p class="text-sm font-bold text-sistec-royal">WELCOME BACK</p><h2 class="text-2xl font-extrabold text-sistec-navy">${esc(user.name)}</h2>
+      <p class="text-slate-500 text-sm mt-1">${esc(user.enrollment)} • ${esc(user.dept)} • Semester ${esc(user.sem)} • ${esc(user.email)}</p>
+      <div class="mt-3 flex flex-wrap gap-2">${user.verified?'<span class="badge b-approved">✓ Identity Verified</span>':'<span class="badge b-pending">⏳ Identity Verification Pending</span>'}<span class="badge b-exit">${apps.length} Application(s)</span></div></div>
+      <button onclick="setPanel('apply')" class="btn-primary whitespace-nowrap">＋ Apply for Leave</button>
+    </div>
+    ${!user.verified?`<div class="mt-5 bg-amber-50 border border-amber-200 rounded-2xl p-5 flex gap-3"><span class="text-2xl">🪪</span><div><p class="font-extrabold text-amber-900">Identity verification pending</p><p class="text-sm text-amber-800 mt-1">Your TG/HOD must verify your registered photograph and enrollment before official gatepass access is enabled. You may submit applications now — they will be reviewed once verification is complete. If verification takes long, please contact your department.</p></div></div>`:''}
+    <div class="grid lg:grid-cols-2 gap-5 mt-5">
+      <div class="card p-6"><h3 class="font-extrabold text-sistec-navy">Current Application Status</h3>
+      ${active?`<div class="mt-4">${statusBadge(active.status)}<p class="text-sm text-slate-600 mt-3">Leave date: <b>${fmtD(active.leaveDate)}</b> • ${esc(active.fromTime)}–${esc(active.toTime)}</p><p class="text-sm text-slate-600">Reason: ${esc(active.reason)}</p>${active.status==='APPROVED'&&active.expiresAt?`<p class="mt-3 text-sm">Remaining validity: <b class="font-mono text-xl text-sistec-navy" data-countdown="${active.id}">${remainText(active)}</b></p><div class="prog mt-2"><div style="width:${Math.max(0,100-(Date.now()-active.approvedAt)/VALIDITY_MS*100)}%"></div></div>`:''}
+      <div class="flex gap-2 mt-4 flex-wrap"><button onclick="openAppDetail('${active.id}')" class="btn-outline !py-2 text-sm">View Details</button>${active.status==='PENDING'?`<button onclick="cancelApp('${active.id}')" class="text-sm font-bold text-red-600 px-3">Cancel Application</button>`:''}${active.status==='APPROVED'?`<button onclick="cancelApp('${active.id}')" class="text-sm font-bold text-red-600 px-3">Cancel Gatepass</button>`:''}</div></div>`:'<p class="text-slate-500 text-sm mt-3">No active application. <button class="text-sistec-royal font-bold" onclick="setPanel(\'apply\')">Apply for half-day leave →</button></p>'}
+      </div>
+      <div class="card p-6"><div class="flex justify-between items-center"><h3 class="font-extrabold text-sistec-navy">Approved Gatepass</h3>${approved?statusBadge('APPROVED'):''}</div>
+      ${approved?gatepassHTML(approved):'<p class="text-slate-500 text-sm mt-3">Your QR gatepass will appear here after TG/HOD approval. It is valid for 30 minutes from approval.</p>'}
+      </div>
+    </div>
+    <div class="card p-6 mt-5"><h3 class="font-extrabold text-sistec-navy">🔔 Notifications</h3>${notifs.length?notifs.map(n=>`<div class="border-b border-blue-50 py-3 text-sm"><p>${esc(n.details)}</p><p class="text-xs text-slate-400 mt-1">${fmtDT(n.at)}</p></div>`).join(''):'<p class="text-sm text-slate-500 mt-3">No notifications yet. Approvals, rejections, expiries and exits will appear here.</p>'}</div>`;
+    attachQRs();
+  }
+  else if(currentPanel==='apply'){
+    m.innerHTML=`<div class="card p-6 md:p-8 max-w-2xl"><h2 class="text-2xl font-extrabold text-sistec-navy">Apply for Leave</h2><p class="text-sm text-slate-500 mt-1">Half-day leave request. It will be forwarded to your authorised TG / HOD.</p>
+    <form class="mt-6 space-y-4" onsubmit="submitApplication(event)">
+      <div class="grid sm:grid-cols-3 gap-4"><div><label class="label">Leave Date *</label><input id="appDate" type="date" required class="input"></div><div><label class="label">From *</label><input id="appFrom" type="time" required class="input"></div><div><label class="label">To *</label><input id="appTo" type="time" required class="input"></div></div>
+      <div><label class="label">Reason for Leaving *</label><textarea id="appReason" required rows="4" class="input" placeholder="Explain the genuine reason (min 10 characters)"></textarea></div>
+      <div><label class="label">Destination (optional)</label><input id="appDest" class="input" placeholder="e.g. Home, Hospital, Bank"></div>
+      <div class="bg-sistec-sky rounded-xl p-4 text-sm text-slate-600">After approval, your gatepass will be valid for <b>30 minutes only</b>. If you do not exit in time, it will expire and you must apply again.</div>
+      <button class="btn-primary w-full">Submit Application →</button></form></div>`;
+    const d=$('appDate');d.min=new Date().toISOString().slice(0,10);d.value=d.min;
+  }
+  else if(currentPanel==='gatepasses'){
+    m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-4">My Gatepasses</h2>`+(apps.length?apps.map(a=>`<div class="card p-5 mb-4 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between"><div class="flex gap-4 items-center">${avatarHTML(user,'w-14 h-16')}<div><div class="flex gap-2 items-center flex-wrap">${statusBadge(a.status)}<span class="text-xs font-mono text-slate-400">${a.qrToken||'No QR yet'}</span></div><p class="font-bold mt-1">${fmtD(a.leaveDate)} • ${esc(a.fromTime)}–${esc(a.toTime)}</p><p class="text-sm text-slate-500">${esc(a.reason)}</p>${a.status==='APPROVED'?`<p class="text-sm mt-1">⏱ Remaining: <b class="font-mono" data-countdown="${a.id}">${remainText(a)}</b></p>`:''}</div></div><button onclick="openAppDetail('${a.id}')" class="btn-outline !py-2 text-sm">View</button></div>`).join(''):'<div class="card p-8 text-center text-slate-500">No gatepasses yet.</div>');
+  }
+  else if(currentPanel==='history'){
+    const exits=apps.filter(a=>a.status==='EXIT_COMPLETED');
+    m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-4">Application & Exit History</h2>
+    <div class="card p-6"><h3 class="font-extrabold">Applications</h3>${apps.length?apps.map(a=>`<div class="border-b border-blue-50 py-4"><div class="flex flex-wrap gap-2 items-center justify-between"><span class="font-bold">${fmtD(a.leaveDate)}</span>${statusBadge(a.status)}</div><p class="text-sm text-slate-500 mt-1">${esc(a.reason)}</p><p class="text-xs text-slate-400 mt-1">Submitted ${fmtDT(a.createdAt)}${a.approvedAt?' • Approved by '+esc(a.approverName)+' at '+fmtDT(a.approvedAt):''}${a.exitAt?' • Exit '+fmtDT(a.exitAt)+' by '+esc(a.exitGuardName):''}</p><button onclick="openAppDetail('${a.id}')" class="text-sistec-royal font-bold text-sm mt-2">View timeline →</button></div>`).join(''):'<p class="text-slate-500 text-sm mt-3">No applications yet.</p>'}</div>
+    <div class="card p-6 mt-5"><h3 class="font-extrabold">Exit History</h3>${exits.length?exits.map(a=>`<p class="text-sm py-3 border-b border-blue-50">🚪 Exited on <b>${fmtDT(a.exitAt)}</b> — confirmed by Guard <b>${esc(a.exitGuardName)}</b></p>`).join(''):'<p class="text-slate-500 text-sm mt-3">No exits recorded yet.</p>'}</div>`;
+  }
+  else if(currentPanel==='notifications'){
+    const all=getLogs().filter(l=>l.userId===user.id);
+    m.innerHTML=`<div class="card p-6"><h2 class="text-xl font-extrabold text-sistec-navy">Notifications</h2>${all.length?all.map(n=>`<div class="border-b border-blue-50 py-3 text-sm"><p>${esc(n.details)}</p><p class="text-xs text-slate-400">${fmtDT(n.at)}</p></div>`).join(''):'<p class="text-slate-500 text-sm mt-3">No notifications.</p>'}</div>`;
+  }
+  else if(currentPanel==='profile'){
+    m.innerHTML=`<div class="card p-6 md:p-8 max-w-2xl"><h2 class="text-2xl font-extrabold text-sistec-navy">Profile Settings</h2>
+    <div class="flex gap-5 items-center mt-5">${avatarHTML(user,'w-24 h-28')}<div><p class="font-extrabold text-lg">${esc(user.name)}</p><p class="text-sm text-slate-500">${esc(user.enrollment)} • ${esc(user.dept)} • Sem ${esc(user.sem)}</p><p class="text-sm text-slate-500">${esc(user.email)}</p><p class="mt-2">${user.verified?'<span class="badge b-approved">✓ Verified by '+esc(user.verifiedBy||'')+'</span>':'<span class="badge b-pending">⏳ Verification Pending</span>'}</p></div></div>
+    <div class="mt-6 space-y-4"><div><label class="label">Update Photograph</label><div class="flex gap-3 items-center"><img id="profilePhotoPrev" src="${user.photo||''}" class="w-16 h-20 object-cover rounded-xl border"><input type="file" accept="image/*" onchange="updateStudentPhoto(this)"></div></div>
+    <form onsubmit="changePassword(event)" class="border-t border-blue-100 pt-5 space-y-3"><p class="font-extrabold">Change Password</p><input id="oldPw" type="password" required class="input" placeholder="Current password"><input id="newPw" type="password" required minlength="8" class="input" placeholder="New password (min 8 chars)"><button class="btn-primary">Update Password</button></form></div></div>`;
+  }
+}
+function gatepassHTML(a){
+  return `<div class="gatepass p-5 mt-4">
+    <div class="flex justify-between items-start gap-3"><div class="flex items-center gap-2"><img src="https://www.designarena.ai/u/a188a143-dc1f-4cc8-ae16-10b2a4bd1469" class="h-9 bg-white rounded p-0.5" alt=""><div><p class="font-extrabold text-sm leading-none">SISTec Digital Gatepass</p><p class="text-[9px] opacity-80 tracking-widest mt-1">GANDHI NAGAR & RATIBAD, BHOPAL</p></div></div>${statusBadge(a.status)}</div>
+    <div class="flex gap-4 mt-4"><img src="${a.studentPhoto||''}" class="w-20 h-24 object-cover rounded-xl border border-white/30" alt="Student photo"><div class="flex-1 text-sm"><p class="font-extrabold text-base">${esc(a.studentName)}</p><p class="opacity-90">${esc(a.enrollment)} • ${esc(a.dept)} • Sem ${esc(a.sem)}</p><p class="opacity-90 mt-1">${esc(a.reason)}</p><p class="text-xs mt-2 opacity-90">Approved by: <b>${esc(a.approverName||'—')} (${esc(a.approverDesig||'')})</b><br>${fmtDT(a.approvedAt)}<br>Expires: ${fmtDT(a.expiresAt)}</p></div><div class="bg-white p-2 rounded-xl self-start shrink-0"><div data-qr="${a.id}" class="w-[84px] h-[84px]"></div><p class="text-[8px] text-sistec-navy font-extrabold text-center mt-1">${esc(a.qrToken||'')}</p></div></div>
+    <div class="mt-4 bg-white/10 rounded-xl p-3 flex justify-between items-center"><span class="text-xs font-bold tracking-widest">REMAINING VALIDITY</span><span class="font-mono font-extrabold text-2xl" data-countdown="${a.id}">${remainText(a)}</span></div>
+  </div>`;
+}
+function attachQRs(){document.querySelectorAll('[data-qr]').forEach(el=>{const a=getApps().find(x=>x.id===el.dataset.qr);if(a&&a.qrToken&&window.QRCode){el.innerHTML='';new QRCode(el,{text:`SISTEC_GATEPASS|${a.qrToken}|${a.id}`,width:84,height:84,colorDark:'#071A4D',colorLight:'#ffffff'})}})}
+async function submitApplication(ev){ev.preventDefault();const user=currentUser();
+  const date=$('appDate').value,from=$('appFrom').value,to=$('appTo').value,reason=$('appReason').value.trim(),dest=$('appDest').value.trim();
+  if(reason.length<10)return toast('Reason must be at least 10 characters.');
+  if(new Date(date)<new Date(new Date().toISOString().slice(0,10)))return toast('Leave date cannot be in the past.');
+  if(to<=from)return toast('End time must be after start time.');
+  const apps=getApps();
+  if(apps.some(a=>a.studentId===user.id&&['PENDING','APPROVED'].includes(a.status)))return toast('You already have an active application. Cancel or wait for it to finish first.');
+  const app={id:uid(),studentId:user.id,studentName:user.name,enrollment:user.enrollment,dept:user.dept,sem:user.sem,studentPhoto:user.photo,leaveDate:date,fromTime:from,toTime:to,reason,destination:dest,status:'PENDING',createdAt:Date.now(),approverId:null,approverName:null,approverDesig:null,approvedAt:null,expiresAt:null,qrToken:null,exitAt:null,exitGuardId:null,exitGuardName:null,rejectReason:null,history:[{at:Date.now(),by:user.name,msg:'Leave application submitted by student'}]};
+  apps.unshift(app);saveApps(apps);addLog(user,'Leave Applied',`${user.name} applied for leave on ${date} (${from}–${to}): ${reason}`,app.id);
+  getUsers().filter(u=>u.role==='faculty'&&u.dept===user.dept).forEach(f=>notify(f.id,`New leave application from ${user.name} (${user.enrollment}, ${user.dept}) for ${date}.`));
+  toast('Application submitted successfully. Awaiting TG/HOD approval.');setPanel('gatepasses');
+}
+function cancelApp(id){const user=currentUser();const apps=getApps();const a=apps.find(x=>x.id===id);if(!a)return;
+  if(a.status==='EXIT_COMPLETED')return toast('Exit already completed — this pass cannot be cancelled.');
+  a.status='CANCELLED';a.history.push({at:Date.now(),by:user.name,msg:'Application / gatepass CANCELLED by student'});
+  saveApps(apps);addLog(user,'Application Cancelled',`${user.name} cancelled gatepass for ${a.leaveDate}.`,id);toast('Application cancelled.');renderAppMain(user);
+}
+function openAppDetail(id){const a=getApps().find(x=>x.id===id);if(!a)return;const user=currentUser();
+  openModal(`<div class="flex justify-between items-start"><h3 class="font-extrabold text-xl text-sistec-navy">Application Details</h3><button onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button></div>
+  <div class="mt-4 flex gap-4 items-center">${a.studentPhoto?`<img src="${a.studentPhoto}" class="w-20 h-24 object-cover rounded-xl border">`:avatarHTML({name:a.studentName},'w-20 h-24')}<div><p class="font-extrabold text-lg">${esc(a.studentName)}</p><p class="text-sm text-slate-500">${esc(a.enrollment)} • ${esc(a.dept)} • Sem ${esc(a.sem)}</p><div class="mt-2">${statusBadge(a.status)}</div></div></div>
+  <div class="grid sm:grid-cols-2 gap-3 mt-5 text-sm">
+    <div class="bg-sistec-sky rounded-xl p-3"><p class="text-xs font-bold text-slate-500">LEAVE DATE</p><p class="font-bold">${fmtD(a.leaveDate)}</p></div>
+    <div class="bg-sistec-sky rounded-xl p-3"><p class="text-xs font-bold text-slate-500">TIME WINDOW</p><p class="font-bold">${esc(a.fromTime)} – ${esc(a.toTime)}</p></div>
+    <div class="bg-sistec-sky rounded-xl p-3 sm:col-span-2"><p class="text-xs font-bold text-slate-500">REASON</p><p>${esc(a.reason)}</p>${a.destination?`<p class="text-slate-500 mt-1">Destination: ${esc(a.destination)}</p>`:''}</div>
+    ${a.approverName?`<div class="bg-green-50 rounded-xl p-3"><p class="text-xs font-bold text-slate-500">APPROVED BY</p><p class="font-bold">${esc(a.approverName)} (${esc(a.approverDesig||'')})</p><p>${fmtDT(a.approvedAt)}</p><p>Expires: ${fmtDT(a.expiresAt)}</p></div>`:''}
+    ${a.rejectReason?`<div class="bg-red-50 rounded-xl p-3"><p class="text-xs font-bold text-slate-500">REJECTION REASON</p><p>${esc(a.rejectReason)}</p></div>`:''}
+    ${a.exitAt?`<div class="bg-blue-50 rounded-xl p-3"><p class="text-xs font-bold text-slate-500">EXIT</p><p class="font-bold">${fmtDT(a.exitAt)}</p><p>Confirmed by Guard ${esc(a.exitGuardName)}</p></div>`:''}
+  </div>
+  ${a.status==='APPROVED'?gatepassHTML(a):''}
+  ${a.status==='EXPIRED'&&a.qrToken?`<p class="text-xs text-slate-500 mt-3">QR token ${esc(a.qrToken)} — expired passes are shown for history only and can never authorise an exit.</p>`:''}
+  <h4 class="font-extrabold mt-6 mb-3">Timeline</h4>${a.history.map(h=>`<div class="flex gap-3 py-2 border-b border-blue-50 text-sm"><span class="w-2.5 h-2.5 rounded-full bg-sistec-royal mt-1.5 shrink-0"></span><div><p>${esc(h.msg)}</p><p class="text-xs text-slate-400">${fmtDT(h.at)} • ${esc(h.by)}</p></div></div>`).join('')}
+  <div class="flex gap-2 mt-6 flex-wrap">${user.role==='student'&&['PENDING','APPROVED'].includes(a.status)?`<button onclick="cancelApp('${a.id}');closeModal()" class="bg-red-600 text-white font-bold px-4 py-2.5 rounded-xl">Cancel</button>`:''}${user.role==='faculty'&&a.status==='PENDING'?`<button onclick="closeModal();facultyReview('${a.id}')" class="btn-primary !py-2.5">Review Application</button>`:''}</div>`);
+  attachQRs();
+}
+async function updateStudentPhoto(input){if(!input.files[0])return;compressPhoto(input.files[0],d=>{const users=getUsers();const u=users.find(x=>x.id===currentUser().id);u.photo=d;saveUsers(users);addLog(u,'Photo Updated',`${u.name} updated their registered photograph.`);toast('Photograph updated. Note: TG/HOD may re-verify your identity.');u.verified=false;saveUsers(users);renderAppMain(u)})}
+async function changePassword(ev){ev.preventDefault();const user=currentUser();const oldH=await hashPw($('oldPw').value,user.salt);if(oldH!==user.hash)return toast('Current password is incorrect.');
+  const users=getUsers();const u=users.find(x=>x.id===user.id);u.salt=uid();u.hash=await hashPw($('newPw').value,u.salt);saveUsers(users);addLog(u,'Password Changed',`${u.name} changed their password.`);toast('Password updated successfully.')}
+
+/* ================= FACULTY ================= */
+function facultyVisibleApps(user){const apps=getApps();return apps.filter(a=>a.dept===user.dept)}
+function renderFaculty(user,m){
+  const apps=facultyVisibleApps(user);
+  const pending=apps.filter(a=>a.status==='PENDING');
+  const reviewed=apps.filter(a=>['APPROVED','REJECTED','EXPIRED','EXIT_COMPLETED','CANCELLED'].includes(a.status));
+  const unverified=getUsers().filter(u=>u.role==='student'&&!u.verified&&u.dept===user.dept);
+  if(currentPanel==='dashboard'){
+    m.innerHTML=`<div class="card p-6"><p class="text-sm font-bold text-sistec-royal">FACULTY DASHBOARD</p><h2 class="text-2xl font-extrabold text-sistec-navy">Namaste, ${esc(user.name)}</h2><p class="text-slate-500 text-sm mt-1">${esc(user.designation||'Faculty')} • ${esc(user.dept)} Department</p></div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+      <div class="card p-5 text-center"><p class="text-3xl font-extrabold text-amber-600">${pending.length}</p><p class="text-xs font-bold text-slate-500 mt-1">PENDING</p></div>
+      <div class="card p-5 text-center"><p class="text-3xl font-extrabold text-green-600">${apps.filter(a=>a.status==='APPROVED').length}</p><p class="text-xs font-bold text-slate-500 mt-1">APPROVED (ACTIVE)</p></div>
+      <div class="card p-5 text-center"><p class="text-3xl font-extrabold text-red-600">${apps.filter(a=>a.status==='REJECTED').length}</p><p class="text-xs font-bold text-slate-500 mt-1">REJECTED</p></div>
+      <div class="card p-5 text-center"><p class="text-3xl font-extrabold text-sistec-blue">${unverified.length}</p><p class="text-xs font-bold text-slate-500 mt-1">AWAITING VERIFICATION</p></div>
+    </div>
+    <div class="card p-6 mt-5"><div class="flex justify-between items-center"><h3 class="font-extrabold text-sistec-navy">⏳ Pending Applications</h3><button onclick="setPanel('pending')" class="text-sistec-royal font-bold text-sm">View all →</button></div>
+    ${pending.length?pending.map(a=>appRow(a,true)).join(''):'<p class="text-slate-500 text-sm mt-3">No pending applications for your department.</p>'}</div>`;
+  }
+  else if(currentPanel==='pending'){m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-4">Pending Applications (${pending.length})</h2><div class="card p-6">${pending.length?pending.map(a=>appRow(a,true)).join(''):'<p class="text-slate-500">Nothing pending. When students in your department apply, they will appear here.</p>'}</div>`}
+  else if(currentPanel==='reviewed'){m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-4">Previously Reviewed</h2><div class="card p-6">${reviewed.length?reviewed.map(a=>appRow(a,false)).join(''):'<p class="text-slate-500">No reviewed applications yet.</p>'}</div>`}
+  else if(currentPanel==='verify'){
+    m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-2">Verify Student Identity</h2><p class="text-sm text-slate-500 mb-4">Verify the registered photograph and enrollment of students in your department (${esc(user.dept)}) before their gatepass access is enabled.</p>
+    <div class="card p-6">${unverified.length?unverified.map(s=>`<div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between border-b border-blue-50 py-4">${avatarHTML(s,'w-16 h-20')}<div class="flex-1"><p class="font-extrabold">${esc(s.name)}</p><p class="text-sm text-slate-500">${esc(s.enrollment)} • ${esc(s.dept)} • Sem ${esc(s.sem)} • ${esc(s.email)}</p><p class="text-xs text-slate-400">Registered ${fmtDT(s.createdAt)}</p></div><button onclick="verifyStudent('${s.id}')" class="btn-green !py-2.5">✓ Verify Identity</button></div>`).join(''):'<p class="text-slate-500">All students in your department are verified. New student registrations will appear here.</p>'}</div>`;
+  }
+  else if(currentPanel==='invites'){
+    const invites=getInvites().filter(i=>i.createdBy===user.id);
+    m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-2">Institutional Invite Codes</h2><p class="text-sm text-slate-500 mb-4">Generate single-use, role-bound invite codes for additional faculty or security guards. Public self-registration for these roles is disabled — only invite codes work.</p>
+    <div class="card p-6"><div class="flex flex-col sm:flex-row gap-3"><select id="inviteRole" class="input sm:max-w-xs"><option value="faculty">Faculty (TG / HOD)</option><option value="guard">Security Guard</option></select><button onclick="generateInvite()" class="btn-primary whitespace-nowrap">Generate Invite Code</button></div>
+    <div id="newInviteOut" class="mt-4"></div>
+    <h3 class="font-extrabold mt-6 mb-3">Your Generated Codes</h3>${invites.length?invites.map(i=>`<div class="flex justify-between items-center border-b border-blue-50 py-3 text-sm"><span class="font-mono font-bold">${esc(i.code)}</span><span class="badge ${i.used?'b-cancelled':'b-approved'}">${i.used?'USED':'AVAILABLE'}</span><span class="text-slate-400 text-xs">${esc(i.role)} • ${fmtDT(i.createdAt)}</span></div>`).join(''):'<p class="text-slate-500 text-sm">No codes generated yet.</p>'}</div>`;
+  }
+  else if(currentPanel==='activity'){
+    const logs=getLogs().filter(l=>l.role==='faculty'||l.userId===user.id).slice(0,30);
+    const cfg=getConfig();
+    m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-4">Activity & Institution Settings</h2>
+    <div class="grid lg:grid-cols-2 gap-5">
+    <div class="card p-6"><h3 class="font-extrabold">Recent Activity (your authorised scope)</h3>${logs.length?logs.map(l=>`<div class="border-b border-blue-50 py-3 text-sm"><p><b>${esc(l.action)}:</b> ${esc(l.details)}</p><p class="text-xs text-slate-400">${fmtDT(l.at)} • ${esc(l.userName)}</p></div>`).join(''):'<p class="text-slate-500 text-sm mt-3">No activity yet.</p>'}
+    <button onclick="exportCSV()" class="btn-outline !py-2 text-sm mt-4">⬇ Export Reviewed Records (CSV)</button></div>
+    <div class="card p-6"><h3 class="font-extrabold">Institution Settings (configurable)</h3><p class="text-sm text-slate-500 mt-1">Institution-specific details are editable here until verified official details are provided. No contact information is invented by the system.</p>
+    <form class="mt-4 space-y-3" onsubmit="saveCfg(event)"><label class="label">Institution Support Contact (email / phone / office)</label><input id="cfgContact" class="input" value="${esc(cfg.contact)}" placeholder="Leave blank if not yet configured"><button class="btn-primary w-full">Save Settings</button></form>
+    <div class="bg-sistec-sky rounded-xl p-4 text-sm mt-4"><p><b>QR Validity:</b> 30 minutes from final approval (fixed institutional rule)</p><p class="mt-1"><b>Backend sync:</b> Not yet configured — data persists in this browser device.</p></div></div></div>`;
+  }
+}
+function appRow(a,withReview){
+  return `<div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between border-b border-blue-50 py-4">${a.studentPhoto?`<img src="${a.studentPhoto}" class="w-14 h-16 object-cover rounded-xl border">`:avatarHTML({name:a.studentName},'w-14 h-16')}<div class="flex-1"><div class="flex gap-2 items-center flex-wrap"><p class="font-extrabold">${esc(a.studentName)}</p>${statusBadge(a.status)}</div><p class="text-sm text-slate-500">${esc(a.enrollment)} • ${esc(a.dept)} • Sem ${esc(a.sem)} • ${fmtD(a.leaveDate)} ${esc(a.fromTime)}–${esc(a.toTime)}</p><p class="text-sm text-slate-600 mt-1">${esc(a.reason)}</p>${a.approverName?`<p class="text-xs text-slate-400 mt-1">Approved by ${esc(a.approverName)} • ${fmtDT(a.approvedAt)}</p>`:''}</div><div class="flex gap-2"><button onclick="openAppDetail('${a.id}')" class="btn-outline !py-2 text-sm">Details</button>${withReview?`<button onclick="facultyReview('${a.id}')" class="btn-primary !py-2 text-sm">Review</button>`:''}</div></div>`;
+}
+function verifyStudent(sid){const users=getUsers();const s=users.find(u=>u.id===sid);const me=currentUser();
+  openModal(`<h3 class="font-extrabold text-xl text-sistec-navy">Verify Student Identity</h3><div class="flex gap-4 items-center mt-4">${avatarHTML(s,'w-24 h-28')}<div><p class="font-extrabold text-lg">${esc(s.name)}</p><p class="text-sm text-slate-500">${esc(s.enrollment)} • ${esc(s.dept)} • Sem ${esc(s.sem)}<br>${esc(s.email)}</p></div></div>
+  <p class="text-sm text-slate-600 mt-4">By verifying, you confirm this photograph and enrollment match the student presenting themselves. Gatepass access will be enabled for this student. This action is recorded with your name and timestamp.</p>
+  <div class="flex gap-3 mt-6"><button onclick="doVerifyStudent('${sid}')" class="btn-green flex-1">✓ Confirm Verification</button><button onclick="closeModal()" class="btn-outline flex-1">Cancel</button></div>`);
+}
+function doVerifyStudent(sid){const users=getUsers();const s=users.find(u=>u.id===sid);const me=currentUser();s.verified=true;s.verifiedBy=me.name;s.verifiedAt=Date.now();saveUsers(users);
+  addLog(me,'Student Verified',`${me.name} verified identity of ${s.name} (${s.enrollment}).`);notify(s.id,`Your identity has been verified by ${me.name}. Official gatepass access is now enabled.`);closeModal();toast(`Identity verified for ${s.name}.`);renderAppMain(me);
+}
+function facultyReview(id){const a=getApps().find(x=>x.id===id);if(!a)return;const me=currentUser();const student=getUsers().find(u=>u.id===a.studentId);
+  openModal(`<div class="flex justify-between"><h3 class="font-extrabold text-xl text-sistec-navy">Review Application</h3><button onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button></div>
+  <div class="flex gap-4 items-center mt-4">${a.studentPhoto?`<img src="${a.studentPhoto}" class="w-24 h-28 object-cover rounded-xl border">`:''}<div><p class="font-extrabold text-lg">${esc(a.studentName)}</p><p class="text-sm text-slate-500">${esc(a.enrollment)} • ${esc(a.dept)} • Semester ${esc(a.sem)}</p><p class="text-sm">${student?.verified?'<span class="badge b-approved">✓ Identity Verified</span>':'<span class="badge b-pending">⏳ Identity NOT yet verified</span>'}</p><p class="text-sm mt-2 font-bold">${fmtD(a.leaveDate)} • ${esc(a.fromTime)}–${esc(a.toTime)}</p></div></div>
+  <div class="bg-sistec-sky rounded-xl p-4 mt-4 text-sm"><p class="font-bold">Reason</p><p class="mt-1">${esc(a.reason)}</p>${a.destination?`<p class="text-slate-500">Destination: ${esc(a.destination)}</p>`:''}</div>
+  ${student&&!student.verified?`<div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mt-3 text-sm text-amber-900"><b>Note:</b> This student is not yet identity-verified. You may verify them now — approval will then generate the QR gatepass. <button class="font-bold underline" onclick="verifyStudent('${student.id}')">Verify this student →</button></div>`:''}
+  <div class="mt-5"><label class="label">Remark (required for rejection)</label><input id="reviewRemark" class="input" placeholder="Optional for approval; required for rejection"></div>
+  <div class="grid grid-cols-2 gap-3 mt-6"><button onclick="decideApp('${a.id}',true)" class="btn-green">✓ APPROVE</button><button onclick="decideApp('${a.id}',false)" class="bg-red-600 text-white font-extrabold rounded-xl py-3.5">✕ REJECT</button></div>
+  <p class="text-xs text-slate-500 mt-3 text-center">Approval starts the 30-minute validity countdown immediately and records your name, designation and exact time.</p>`);
+}
+function decideApp(id,approve){const me=currentUser();const remark=($('reviewRemark')?.value||'').trim();
+  if(!approve&&!remark)return toast('A rejection remark is required.');
+  let apps=getApps();const a=apps.find(x=>x.id===id);if(!a||a.status!=='PENDING')return toast('This application is no longer pending.');
+  const student=getUsers().find(u=>u.id===a.studentId);
+  if(approve&&student&&!student.verified)return toast('Student identity must be verified before approval can generate a gatepass. Please verify first.');
+  if(approve){a.status='APPROVED';a.approverId=me.id;a.approverName=me.name;a.approverDesig=me.designation||'Faculty';a.approvedAt=Date.now();a.expiresAt=Date.now()+VALIDITY_MS;a.qrToken=tokenGen();a.history.push({at:Date.now(),by:me.name,msg:`APPROVED by ${me.name} (${a.approverDesig})${remark?' — '+remark:''}. QR gatepass generated. 30-min validity started.`});
+    addLog(me,'Application Approved',`${me.name} approved leave for ${a.studentName} (${a.enrollment}) on ${a.leaveDate}. QR ${a.qrToken} generated, expires ${fmtDT(a.expiresAt)}.`,id);
+    notify(a.studentId,`✅ Your leave for ${a.leaveDate} was APPROVED by ${me.name}. Your QR gatepass is valid for 30 minutes from ${fmtDT(a.approvedAt)}.`);
+  } else {a.status='REJECTED';a.approverId=me.id;a.approverName=me.name;a.approverDesig=me.designation||'Faculty';a.rejectReason=remark;a.history.push({at:Date.now(),by:me.name,msg:`REJECTED by ${me.name}: ${remark}`});
+    addLog(me,'Application Rejected',`${me.name} rejected leave for ${a.studentName} (${a.enrollment}): ${remark}`,id);
+    notify(a.studentId,`❌ Your leave for ${a.leaveDate} was REJECTED by ${me.name}. Reason: ${remark}`);
+  }
+  saveApps(apps);closeModal();toast(approve?'Approved — QR gatepass generated with 30-minute validity.':'Application rejected.');renderAppMain(me);
+}
+function generateInvite(){const me=currentUser();const role=$('inviteRole').value;const code='SISTEC-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const invites=getInvites();invites.unshift({code,role,createdBy:me.id,createdAt:Date.now(),used:false});saveInvites(invites);
+  addLog(me,'Invite Generated',`${me.name} generated a ${role} invite code.`);
+  $('newInviteOut').innerHTML=`<div class="bg-green-50 border border-green-200 rounded-xl p-4"><p class="font-extrabold text-green-800">Invite Code Generated (${role})</p><p class="font-mono font-extrabold text-2xl text-sistec-navy mt-1">${code}</p><p class="text-sm text-green-800 mt-1">Share this code securely with the authorised person. It is single-use and role-bound.</p><button onclick="navigator.clipboard.writeText('${code}');toast('Invite code copied.')" class="btn-outline !py-2 text-sm mt-3">Copy Code</button></div>`;
+  renderAppMain(me); // re-render keeps invites list; re-show code
+  $('newInviteOut').innerHTML=`<div class="bg-green-50 border border-green-200 rounded-xl p-4"><p class="font-extrabold text-green-800">Invite Code Generated (${role})</p><p class="font-mono font-extrabold text-2xl text-sistec-navy mt-1">${code}</p><p class="text-sm text-green-800 mt-1">Share securely. Single-use, role-bound.</p><button onclick="navigator.clipboard.writeText('${code}');toast('Copied.')" class="btn-outline !py-2 text-sm mt-3">Copy Code</button></div>`;
+}
+function saveCfg(ev){ev.preventDefault();const cfg={contact:$('cfgContact').value.trim()};saveConfig(cfg);updateFooterConfig();toast('Institution settings saved.')}
+function updateFooterConfig(){const c=getConfig();$('footerContact').textContent=c.contact||'Not yet configured — institution-specific settings are configurable until verified details are provided.'}
+updateFooterConfig();
+function exportCSV(){const me=currentUser();const apps=facultyVisibleApps(me);const rows=[['Student','Enrollment','Dept','Sem','LeaveDate','Status','Approver','ApprovedAt','ExitAt','ExitGuard','QRToken']];apps.forEach(a=>rows.push([a.studentName,a.enrollment,a.dept,a.sem,a.leaveDate,a.status,a.approverName||'',a.approvedAt?fmtDT(a.approvedAt):'',a.exitAt?fmtDT(a.exitAt):'',a.exitGuardName||'',a.qrToken||'']));
+  const csv=rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sistec_gatepass_records.csv';a.click();toast('Records exported as CSV.')}
+
+/* ================= GUARD ================= */
+let scannedApp=null,scannedResult=null,html5Scanner=null;
+function renderGuard(user,m){
+  const myExits=getApps().filter(a=>a.exitGuardId===user.id&&a.status==='EXIT_COMPLETED');
+  const myScans=getLogs().filter(l=>l.userId===user.id&&l.action==='QR Scan');
+  if(currentPanel==='scanner'){
+    m.innerHTML=`<div class="grid lg:grid-cols-2 gap-5">
+    <div class="card p-6">
+      <h2 class="text-2xl font-extrabold text-sistec-navy">🛡️ QR Scanner</h2><p class="text-sm text-slate-500 mt-1">Scan the student’s gatepass. <b>Scanning alone never records an exit</b> — you must check the photo and press CONFIRM EXIT.</p>
+      <div class="scan-frame mt-5 p-4"><div class="scan-line"></div><div id="qrReader" class="min-h-[220px] grid place-items-center text-white text-center"><div><div class="text-5xl">▦</div><p class="font-bold mt-2">Camera scanner area</p><p class="text-xs opacity-70">Start camera or use image / manual entry below</p></div></div></div>
+      <div class="grid grid-cols-2 gap-3 mt-4"><button onclick="startCamera()" class="btn-primary !py-3">📷 Start Camera Scan</button><button onclick="stopCamera()" class="btn-outline !py-3">Stop</button></div>
+      <div class="mt-4"><label class="label">Upload QR Image</label><input type="file" accept="image/*" class="input" onchange="scanImage(this)"></div>
+      <div class="mt-4"><label class="label">Manual Token Entry (fallback)</label><div class="flex gap-2"><input id="manualToken" class="input font-mono" placeholder="Paste QR token or full QR text"><button onclick="manualScan()" class="btn-primary whitespace-nowrap">Verify</button></div><p class="text-xs text-slate-500 mt-2">If camera is unavailable, the student can show their token text from their gatepass.</p></div>
+      <div id="scanResult" class="mt-5">${scannedApp?resultHTML(scannedApp,scannedResult,user):'<p class="text-sm text-slate-400 text-center py-4">No scan yet. Scan a gatepass to see the verification result.</p>'}</div>
+    </div>
+    <div class="space-y-5">
+      <div class="card p-6 bg-green-50 !border-green-200"><h3 class="font-extrabold text-green-800">✓ VALID</h3><p class="text-sm text-green-700 mt-1">Approved and within the 30-minute window. Check photo, then CONFIRM EXIT.</p></div>
+      <div class="card p-6"><h3 class="font-extrabold text-orange-700">⌛ EXPIRED</h3><p class="text-sm text-slate-500 mt-1">30-minute validity has ended. Cannot exit — student must apply again.</p></div>
+      <div class="card p-6"><h3 class="font-extrabold text-blue-700">↩ ALREADY USED</h3><p class="text-sm text-slate-500 mt-1">Exit already confirmed. This QR can never authorise another exit.</p></div>
+      <div class="card p-6"><h3 class="font-extrabold text-slate-600">⊘ CANCELLED</h3><p class="text-sm text-slate-500 mt-1">Pass was revoked / cancelled by the student.</p></div>
+      <div class="card p-6"><h3 class="font-extrabold text-red-700">✕ INVALID</h3><p class="text-sm text-slate-500 mt-1">QR not recognised, not approved, or rejected. Do not allow exit.</p></div>
+      <div class="card p-6"><h3 class="font-extrabold">My Confirmed Exits Today</h3><p class="text-3xl font-extrabold text-sistec-blue mt-2">${myExits.filter(a=>new Date(a.exitAt).toDateString()===new Date().toDateString()).length}</p><p class="text-sm text-slate-500">Total exits confirmed by you: ${myExits.length}</p></div>
+    </div></div>`;
+  }
+  else if(currentPanel==='exits'){m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-4">My Exit Records</h2><div class="card p-6">${myExits.length?myExits.map(a=>`<div class="flex gap-4 items-center border-b border-blue-50 py-4">${a.studentPhoto?`<img src="${a.studentPhoto}" class="w-14 h-16 object-cover rounded-xl border">`:''}<div class="flex-1"><p class="font-extrabold">${esc(a.studentName)} <span class="text-slate-400 font-normal text-sm">${esc(a.enrollment)}</span></p><p class="text-sm text-slate-500">Exit: <b>${fmtDT(a.exitAt)}</b> • Confirmed by ${esc(a.exitGuardName)}</p><p class="text-xs text-slate-400 font-mono">${esc(a.qrToken)}</p></div>${statusBadge('EXIT_COMPLETED')}</div>`).join(''):'<p class="text-slate-500">No exits confirmed by you yet.</p>'}</div>`}
+  else if(currentPanel==='scans'){m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-4">My Scan History</h2><div class="card p-6">${myScans.length?myScans.map(l=>`<div class="border-b border-blue-50 py-3 text-sm"><p>${esc(l.details)}</p><p class="text-xs text-slate-400">${fmtDT(l.at)}</p></div>`).join(''):'<p class="text-slate-500">No scans performed yet.</p>'}</div>`}
+  else if(currentPanel==='profile'){m.innerHTML=`<div class="card p-6 max-w-xl"><h2 class="text-xl font-extrabold text-sistec-navy">Guard Profile</h2><div class="flex gap-4 items-center mt-4">${avatarHTML(user,'w-20 h-24')}<div><p class="font-extrabold text-lg">${esc(user.name)}</p><p class="text-sm text-slate-500">${esc(user.email)}</p><span class="badge b-valid mt-2">🛡️ Authorised Security Guard</span></div></div><form class="mt-6 space-y-3" onsubmit="changePassword(event)"><p class="font-extrabold">Change Password</p><input id="oldPw" type="password" required class="input" placeholder="Current password"><input id="newPw" type="password" required minlength="8" class="input" placeholder="New password"><button class="btn-primary w-full">Update Password</button></form></div>`}
+}
+function evaluateScan(raw){
+  const me=currentUser();checkExpiries();
+  let token=(raw||'').trim();
+  if(token.includes('|'))token=token.split('|')[1];
+  token=token.toUpperCase();
+  const a=getApps().find(x=>x.qrToken===token);
+  let result;
+  if(!a)result='INVALID';
+  else if(a.status==='CANCELLED')result='CANCELLED';
+  else if(a.status==='EXIT_COMPLETED')result='ALREADY USED';
+  else if(a.status==='EXPIRED'||(a.status==='APPROVED'&&a.expiresAt&&Date.now()>a.expiresAt))result='EXPIRED';
+  else if(a.status==='APPROVED')result='VALID';
+  else result='INVALID';
+  scannedApp=a||null;scannedResult=result;
+  addLog(me,'QR Scan',`Guard ${me.name} scanned token "${token}" → ${result}${a?` (${a.studentName}, ${a.enrollment})`:''}. Scan did NOT record an exit.`,a?.id||null);
+  const box=$('scanResult');if(box)box.innerHTML=resultHTML(scannedApp,scannedResult,me);
+  if(result==='VALID')toast('✅ VALID — check photo, then CONFIRM EXIT.');
+  else toast(`Scan result: ${result}`);
+}
+function resultHTML(a,result,guard){
+  if(!a)return `<div class="bg-red-50 border-2 border-red-200 rounded-2xl p-6 text-center"><p class="text-3xl">✕</p><p class="font-extrabold text-red-700 text-xl mt-2">INVALID</p><p class="text-sm text-slate-500 mt-1">This QR code is not recognised. Do not allow exit.</p></div>`;
+  const colors={VALID:'bg-green-50 border-green-300',EXPIRED:'bg-orange-50 border-orange-300','ALREADY USED':'bg-blue-50 border-blue-300',CANCELLED:'bg-slate-50 border-slate-300',INVALID:'bg-red-50 border-red-300'};
+  const icons={VALID:'✓',EXPIRED:'⌛','ALREADY USED':'↩',CANCELLED:'⊘',INVALID:'✕'};
+  return `<div class="border-2 ${colors[result]||colors.INVALID} rounded-2xl p-5">
+    <div class="text-center"><span class="text-4xl">${icons[result]||'✕'}</span><p class="font-extrabold text-2xl mt-1">${result}</p><p class="text-sm text-slate-500">${result==='VALID'?'Approved and within permitted time. Compare the photo carefully.':result==='EXPIRED'?'The 30-minute validity has ended.':'This pass cannot authorise an exit.'}</p></div>
+    <div class="flex gap-4 mt-5 items-start">${a.studentPhoto?`<img src="${a.studentPhoto}" class="w-24 h-28 object-cover rounded-xl border-4 border-white shadow">`:avatarHTML({name:a.studentName},'w-24 h-28')}
+    <div class="flex-1 text-sm"><p class="font-extrabold text-lg">${esc(a.studentName)}</p><p>${esc(a.enrollment)} • ${esc(a.dept)} • Sem ${esc(a.sem)}</p><p class="mt-1">Reason: ${esc(a.reason)}</p><p>Approved by: <b>${esc(a.approverName||'—')}</b> • ${fmtDT(a.approvedAt)}</p><p>Expires: <b>${fmtDT(a.expiresAt)}</b>${result==='VALID'?` • Remaining: <b class="font-mono" data-countdown="${a.id}">${remainText(a)}</b>`:''}</p><p class="font-mono text-xs text-slate-400 mt-1">${esc(a.qrToken)}</p></div></div>
+    ${result==='VALID'?`<label class="flex items-start gap-3 bg-white rounded-xl p-4 mt-4 cursor-pointer border border-green-200"><input type="checkbox" id="photoMatch" class="mt-1 w-5 h-5" onchange="$('confirmExitBtn').disabled=!this.checked"><span class="text-sm font-semibold">I have compared the registered photograph with the person physically present and confirmed it is the same student.</span></label>
+    <button id="confirmExitBtn" disabled onclick="confirmExit()" class="btn-green w-full mt-4 !py-4 text-lg disabled:opacity-40">🚪 CONFIRM EXIT</button>
+    <p class="text-xs text-slate-500 text-center mt-2">Only pressing CONFIRM EXIT records the exit — with exact time and your identity as guard.</p>`:''}
+    ${result==='ALREADY USED'&&a.exitAt?`<p class="text-sm text-center mt-4 bg-white rounded-xl p-3">Exit was recorded on <b>${fmtDT(a.exitAt)}</b> by Guard <b>${esc(a.exitGuardName)}</b>.</p>`:''}
+  </div>`;
+}
+function manualScan(){const v=$('manualToken').value.trim();if(!v)return toast('Enter a token first.');evaluateScan(v)}
+async function startCamera(){try{if(!window.Html5Qrcode)return toast('Camera scanner library not loaded. Use image upload or manual token.');html5Scanner=new Html5Qrcode('qrReader');await html5Scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:220,height:220}},txt=>{evaluateScan(txt);stopCamera()},()=>{})}catch(e){toast('Camera unavailable or permission denied. Use image upload or manual token entry.')}}
+async function stopCamera(){try{if(html5Scanner){await html5Scanner.stop();html5Scanner.clear()}}catch(e){} html5Scanner=null}
+function scanImage(input){if(!input.files[0])return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);const id=c.getContext('2d').getImageData(0,0,c.width,c.height);const code=window.jsQR?jsQR(id.data,id.width,id.height):null;if(code)evaluateScan(code.data);else toast('No QR code detected in that image.')};img.src=e.target.result};r.readAsDataURL(input.files[0])}
+function confirmExit(){const me=currentUser();if(!scannedApp||scannedResult!=='VALID')return;
+  let apps=getApps();const a=apps.find(x=>x.id===scannedApp.id);if(!a)return;
+  if(a.status!=='APPROVED'||Date.now()>a.expiresAt){toast('Pass is no longer valid.');evaluateScan(a.qrToken);return}
+  a.status='EXIT_COMPLETED';a.exitAt=Date.now();a.exitGuardId=me.id;a.exitGuardName=me.name;a.history.push({at:Date.now(),by:me.name,msg:`EXIT CONFIRMED by Guard ${me.name} at ${fmtDT(a.exitAt)} after photo match.`});
+  saveApps(apps);addLog(me,'Exit Confirmed',`Guard ${me.name} confirmed exit for ${a.studentName} (${a.enrollment}) at ${fmtDT(a.exitAt)}.`,a.id);
+  notify(a.studentId,`🚪 Your exit was confirmed by Guard ${me.name} at ${fmtDT(a.exitAt)}.`);
+  scannedResult='ALREADY USED';
+  $('scanResult').innerHTML=`<div class="bg-green-600 text-white rounded-2xl p-6 text-center"><p class="text-4xl">✓</p><p class="font-extrabold text-2xl mt-2">EXIT RECORDED</p><p class="text-sm mt-2">${esc(a.studentName)} exited at <b>${fmtDT(a.exitAt)}</b><br>Confirmed by Guard <b>${esc(me.name)}</b></p><p class="text-xs mt-3 opacity-80">This QR is now permanently used and cannot authorise another exit.</p></div>`;
+  toast('Exit recorded successfully.');scannedApp=null;
+}
+
+/* ================= MODAL ================= */
+function openModal(html){$('modalContent').innerHTML=html;$('modalWrap').classList.remove('hidden')}
+function closeModal(){$('modalWrap').classList.add('hidden')}
+
+/* ================= COUNTDOWN TICK ================= */
+setInterval(()=>{checkExpiries();document.querySelectorAll('[data-countdown]').forEach(el=>{const a=getApps().find(x=>x.id===el.dataset.countdown);if(a)el.textContent=remainText(a)})},1000);
+
+/* ================= INIT ================= */
+(function init(){checkExpiries();const u=currentUser();if(u){enterApp(u)}else{showLanding()}})();
+</script>
+
+<script>
+/* ================= v3: ONE REGISTRATION · 3 LIVE PORTALS · REAL CAMERA · REAL DOWNLOADS ================= */
+const PORTALS={student:{icon:'🎓',name:'Student',full:'STUDENT PORTAL',panel:'dashboard'},faculty:{icon:'👩‍🏫',name:'Faculty',full:'FACULTY PORTAL (TG / HOD)',panel:'dashboard'},guard:{icon:'🛡️',name:'Guard',full:'SECURITY GUARD PORTAL',panel:'scanner'}};
+const ROLES=['student','faculty','guard'];
+const SYNC_KEYS=['sistec_users','sistec_apps','sistec_logs','sistec_sessions','sistec_invites'];
+const DEPTS=['CSE','IT','EC','ME','CE','EE','MBA','B.Pharm','Other'];
+let activePortal='student';const panelBy={};const notifSnap={};
+const knownLogs=new Set();let syncT=null,lastPanelKey='';
+
+/* ---------- sessions (all 3 portals can be signed in together) ---------- */
+function getSessions(){return DB.get('sistec_sessions',{})}
+function setSession(role,id){const s=getSessions();if(id)s[role]=id;else delete s[role];DB.set('sistec_sessions',s)}
+function sessionUser(role){const id=getSessions()[role];return id?(getUsers().find(u=>u.id===id)||null):null}
+function anySession(){return ROLES.some(r=>sessionUser(r))}
+function currentUser(){return sessionUser(activePortal)}
+function sameAccount(idA,idB){const us=getUsers(),a=us.find(u=>u.id===idA),b=us.find(u=>u.id===idB);return !!(a&&b&&a.email===b.email)}
+
+const _dbset=DB.set.bind(DB);
+DB.set=function(k,v){_dbset(k,v);if(SYNC_KEYS.includes(k))scheduleSync()};
+window.addEventListener('storage',e=>{if(!e.key||SYNC_KEYS.includes(e.key))scheduleSync()});
+function scheduleSync(){clearTimeout(syncT);syncT=setTimeout(liveSync,90)}
+
+/* ---------- permanent notification records (bigger history, per portal user) ---------- */
+function addLog(user,action,details,appId){const l=getLogs();l.unshift({id:uid(),userId:user?.id||null,userName:user?.name||'System',role:user?.role||'system',action,details,appId:appId||null,at:Date.now()});saveLogs(l.slice(0,3000))}
+function notify(userId,msg){const l=getLogs();l.unshift({id:uid(),userId,userName:'System',role:'notification',action:'Notification',details:msg,appId:null,at:Date.now(),isNotif:true});saveLogs(l.slice(0,3000))}
+function guards(){return getUsers().filter(u=>u.role==='guard')}
+function notifyFaculty(a,msg){const ids=new Set();if(a.approverId)ids.add(a.approverId);getUsers().filter(u=>u.role==='faculty'&&u.dept===a.dept).forEach(f=>ids.add(f.id));ids.forEach(id=>notify(id,msg))}
+function lastRead(uid_){return DB.get('sistec_lastread',{})[uid_]||0}
+function portalStat(role){const u=sessionUser(role);if(!u)return 0;const lr=lastRead(u.id);return getLogs().filter(l=>l.isNotif&&l.userId===u.id&&l.at>lr).length}
+function markRead(){const u=currentUser();if(u&&currentPanel==='notifications'){const lr=DB.get('sistec_lastread',{});lr[u.id]=Date.now();DB.set('sistec_lastread',lr)}}
+function badge(n){return n?`<b class="pbadge">${n>99?'99+':n}</b>`:''}
+function notifIcon(t){return /APPROV/i.test(t)?'✅':/REJECT/i.test(t)?'❌':/EXPIR/i.test(t)?'⌛':/exit/i.test(t)?'🚪':/scan/i.test(t)?'🔍':/cancel/i.test(t)?'⊘':/verif/i.test(t)?'🪪':/regist/i.test(t)?'🆕':/applic|leave/i.test(t)?'📝':'🔔'}
+function renderNotifPanel(user,m){const list=getLogs().filter(l=>l.isNotif&&l.userId===user.id);const snap=notifSnap[activePortal]||0;
+  m.innerHTML=`<div class="mb-4"><h2 class="text-2xl font-extrabold text-sistec-navy">🔔 ${PORTALS[user.role].name} Notifications</h2><p class="text-sm text-slate-500">Permanent record for this portal · ${list.length} total · every approval, scan, exit and expiry is saved here.</p></div>
+  <div class="card p-2">${list.length?list.map(n=>`<div class="notif-row ${n.at>snap?'new':''}"><div class="notif-ic">${notifIcon(n.details)}</div><div class="flex-1 min-w-0"><p class="text-sm font-semibold text-sistec-navy break-words">${esc(n.details)}</p><p class="text-xs text-slate-400 mt-1">${fmtDT(n.at)}</p></div>${n.at>snap?'<span class="badge b-exit self-start">NEW</span>':''}</div>`).join(''):'<p class="text-sm text-slate-500 p-6 text-center">No notifications yet. Events for this portal will be recorded here automatically.</p>'}</div>`}
+const _ram=renderAppMain;renderAppMain=function(user){if(currentPanel==='notifications'){checkExpiries();return renderNotifPanel(user,$('appMain'))}return _ram(user)};
+
+/* ---------- record every workflow event in the right portals ---------- */
+const _decide=decideApp;decideApp=function(id,approve){const me=currentUser();const b=getApps().find(x=>x.id===id);
+  if(b&&me&&sameAccount(b.studentId,me.id))return toast('You cannot approve or reject your own leave application.');
+  const st=b?.status;_decide(id,approve);const a=getApps().find(x=>x.id===id);if(!a||st!=='PENDING')return;
+  if(a.status==='APPROVED'){const t=new Date(a.expiresAt).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    guards().forEach(g=>notify(g.id,`✅ ${a.studentName} (${a.enrollment}, ${a.dept}) APPROVED by ${a.approverName} (${a.approverDesig}). QR valid until ${t}.`));
+    notify(me.id,`You APPROVED ${a.studentName}'s leave for ${a.leaveDate}. QR valid for 30 minutes.`)}
+  else if(a.status==='REJECTED')notify(me.id,`You REJECTED ${a.studentName}'s leave for ${a.leaveDate}: ${a.rejectReason}`)};
+const _cancel=cancelApp;cancelApp=function(id){const b=getApps().find(x=>x.id===id);const st=b?.status;_cancel(id);const a=getApps().find(x=>x.id===id);
+  if(a&&a.status==='CANCELLED'&&['PENDING','APPROVED'].includes(st)){notifyFaculty(a,`⊘ ${a.studentName} (${a.enrollment}) CANCELLED the leave for ${a.leaveDate}.`);if(st==='APPROVED')guards().forEach(g=>notify(g.id,`⊘ Gatepass of ${a.studentName} (${a.enrollment}) was CANCELLED — do not allow exit.`))}};
+const _ce=checkExpiries;checkExpiries=function(){const ids=getApps().filter(a=>a.status==='APPROVED').map(a=>a.id);if(!ids.length)return;_ce();
+  getApps().filter(a=>ids.includes(a.id)&&a.status==='EXPIRED').forEach(a=>{notifyFaculty(a,`⌛ Gatepass of ${a.studentName} (${a.enrollment}) EXPIRED without exit.`);guards().forEach(g=>notify(g.id,`⌛ Gatepass of ${a.studentName} (${a.enrollment}) EXPIRED.`))})};
+const _eval=evaluateScan;evaluateScan=function(raw){_eval(raw);const a=scannedApp,r=scannedResult,me=currentUser();
+  if(a&&me){notify(a.studentId,`🔍 Your gatepass was scanned by Guard ${me.name}: ${r}.`);notify(me.id,`You scanned ${a.studentName} (${a.enrollment}) → ${r}.`)}
+  const box=$('scanResult');if(box)box.scrollIntoView({behavior:'smooth',block:'center'})};
+const _exit=confirmExit;confirmExit=function(){const me=currentUser(),sa=scannedApp;
+  if(sa&&me&&sameAccount(sa.studentId,me.id))return toast('A guard cannot confirm their own exit.');
+  const id=sa?.id;_exit();const a=id&&getApps().find(x=>x.id===id);
+  if(a&&a.status==='EXIT_COMPLETED'){notifyFaculty(a,`🚪 ${a.studentName} (${a.enrollment}) EXITED at ${fmtDT(a.exitAt)} — confirmed by Guard ${me.name}.`);notify(me.id,`You confirmed exit of ${a.studentName} (${a.enrollment}) at ${fmtDT(a.exitAt)}.`)}};
+const _dvs=doVerifyStudent;doVerifyStudent=function(sid){const me=currentUser(),s=getUsers().find(u=>u.id===sid);if(me&&s&&me.email===s.email)return toast('You cannot verify your own identity.');_dvs(sid)};
+
+/* ---------- portal switcher ---------- */
+function portalSwitcherHTML(compact){return ROLES.map(r=>{const p=PORTALS[r],u=sessionUser(r),n=portalStat(r),on=r===activePortal;
+  if(compact)return `<button onclick="switchPortal('${r}')" class="pcell ${on?'on':''}"><span class="pi">${p.icon}</span><span>${p.name}</span>${u?'<i class="pdot"></i>':''}${badge(n)}</button>`;
+  return `<button onclick="switchPortal('${r}')" class="pitem ${on?'on':''}"><span class="pi">${p.icon}</span><span class="flex-1 min-w-0 text-left"><span class="block font-extrabold text-sm leading-tight">${p.name} Portal</span><span class="block text-[11px] truncate opacity-75">${u?'Signed in':'Not signed in'}</span></span>${badge(n)}<i class="pdot ${u?'':'off'}"></i></button>`}).join('')}
+function renderPortalBar(){const b=$('portalBar');if(b)b.innerHTML=portalSwitcherHTML(true)}
+function menuItems(role){return role==='student'?[['dashboard','🏠','Dashboard'],['apply','📝','Apply for Leave'],['gatepasses','▦','My Gatepasses'],['history','🕘','History'],['faculty','👩‍🏫','My Dept. Faculty'],['notifications','🔔','Notifications'],['profile','👤','Profile Settings']]
+ :role==='faculty'?[['dashboard','🏠','Dashboard'],['pending','⏳','Pending Applications'],['reviewed','✅','Reviewed'],['students','🎓','Department Students'],['verify','🪪','Verify Students'],['notifications','🔔','Notifications'],['invites','🔑','Invite Codes'],['activity','📋','Activity & Settings'],['profile','👤','My Profile']]
+ :[['scanner','▦','QR Scanner'],['passes','🎫','Active Passes'],['exits','🚪','My Exit Records'],['scans','🔍','Scan History'],['notifications','🔔','Notifications'],['profile','👤','Profile']]}
+function renderSidebar(){const role=activePortal,u=sessionUser(role);
+  const items=menuItems(role).map(([k,ic,l])=>{let b='';if(role==='faculty'&&k==='pending')b=badge(getApps().filter(a=>a.dept===u.dept&&a.status==='PENDING').length);if(k==='notifications')b=badge(portalStat(role));if(role==='guard'&&k==='passes')b=badge(getApps().filter(a=>a.status==='APPROVED'&&a.expiresAt>Date.now()).length);
+    return `<button class="sidebar-item ${currentPanel===k?'active':''}" onclick="setPanel('${k}')"><span>${ic}</span>${l}${b}</button>`}).join('');
+  const card=u?`<div class="pcard">${avatarHTML(u,'w-14 h-16')}<div class="min-w-0"><p class="text-[10px] font-extrabold tracking-widest opacity-80">${PORTALS[role].name.toUpperCase()} PORTAL</p><p class="font-extrabold text-sm leading-tight truncate">${esc(u.name)}</p><p class="text-[11px] opacity-90 truncate">${role==='student'?esc(u.enrollment)+' • Sem '+esc(u.sem):esc(u.designation||'')}</p><p class="text-[11px] font-bold">${esc(u.dept)}</p></div></div>`:'';
+  $('sidebarMenu').innerHTML=`${card}<p class="side-h mt-4">${PORTALS[role].name} features</p>${u?items:'<p class="text-xs text-slate-500 px-2 py-2">This portal is not on your account yet.</p>'}
+  <p class="side-h mt-5">Switch portal</p><div class="space-y-1.5">${portalSwitcherHTML(false)}</div>
+  <div class="live-note mt-4"><b class="text-sistec-blue">Separate portals · live link.</b> Each portal has its own profile and features; approvals, scans and exits update all of them instantly.${anySession()?'<button onclick="logoutAll()" class="block mt-2 font-bold text-red-600">Sign out of all portals</button>':''}</div>`}
+function switchPortal(role){stopCamera();openPortal(role)}
+function openPortal(role,panel){activePortal=role;try{sessionStorage.setItem('sistec_active',role)}catch(e){}
+  if(panel)panelBy[role]=panel;currentPanel=panelBy[role]||PORTALS[role].panel;
+  $('landingView').classList.add('hidden');$('authView').classList.add('hidden');$('appView').classList.remove('hidden');
+  refreshShell(true);window.scrollTo({top:0});$('appSidebar').classList.add('hidden');if(window.innerWidth>=1024)$('appSidebar').classList.remove('hidden')}
+function enterApp(user){openPortal(user.role)}
+function resumeApp(){if(!sessionUser(activePortal))activePortal=ROLES.find(r=>sessionUser(r))||activePortal;openPortal(activePortal)}
+function refreshShell(anim){checkExpiries();const u=currentUser();$('appView').setAttribute('data-portal',activePortal);const key=activePortal+':'+currentPanel;
+  if(key!==lastPanelKey){lastPanelKey=key;if(currentPanel==='notifications'&&u)notifSnap[activePortal]=lastRead(u.id)}
+  markRead();
+  $('appRoleLabel').textContent=PORTALS[activePortal].full;
+  $('appUserChip').innerHTML=u?`${avatarHTML(u,'w-8 h-8 !rounded-full')}<span class="text-sm font-bold">${esc(u.name)}</span><span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-extrabold">${u.role.toUpperCase()}</span>`:'';
+  renderPortalBar();renderSidebar();
+  if(u)renderAppMain(u);else renderMissingPortal(activePortal);
+  const m=$('appMain');if(anim){m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')}}
+function setPanel(p){stopCamera();currentPanel=p;panelBy[activePortal]=p;refreshShell(true);$('appSidebar').classList.add('hidden');if(window.innerWidth>=1024)$('appSidebar').classList.remove('hidden')}
+function renderMissingPortal(role){const p=PORTALS[role];
+  $('appMain').innerHTML=`<div class="card p-7 md:p-10 max-w-xl mx-auto text-center"><div class="text-5xl">${p.icon}</div><h2 class="text-2xl font-extrabold text-sistec-navy mt-3">${p.name} Portal</h2>
+  <p class="text-sm text-slate-500 mt-2">This portal has its own separate account. Sign in with your ${p.name} portal email &amp; password, or register for it.</p>
+  <div class="flex flex-wrap gap-3 justify-center mt-6"><button onclick="openAuth('login-${role}')" class="btn-primary">Login to ${p.name} Portal →</button><button onclick="goRegister('${role}')" class="btn-outline">Register as ${p.name}</button></div></div>`}
+/* ---------- ONE login opens every portal on the account ---------- */
+let loginRole='student';
+function setLoginRole(r){loginRole=r;try{$('loginRole').value=r}catch(e){}
+  document.querySelectorAll('#loginPortals input').forEach(i=>i.checked=i.value===r);
+  const b=document.querySelector('#loginForm button:not([type=button])');if(b)b.textContent=`Login to ${PORTALS[r].name} Portal →`}
+async function doLoginAll(email,pw,role){const rec=getUsers().find(u=>u.email===email&&u.role===role);
+  if(!rec)return{err:`No ${PORTALS[role].name} portal account found with this email. Please register in the ${PORTALS[role].name} portal first.`};
+  if(await hashPw(pw,rec.salt)!==rec.hash)return{err:'Incorrect password. Please try again.'};
+  setSession(role,rec.id);addLog(rec,'Login',`${rec.name} signed in to the ${PORTALS[role].name} portal.`);return{recs:[rec]}}
+async function handleLogin(ev){ev.preventDefault();authMsg('','');const role=loginRole;
+  const r=await doLoginAll($('loginEmail').value.trim().toLowerCase(),$('loginPassword').value,role);if(r.err)return authMsg(r.err);
+  $('loginForm').reset();setLoginRole(role);toast(`Signed in to the ${PORTALS[role].name} portal.`);openPortal(role)}
+function logout(role){role=(typeof role==='string')?role:activePortal;const u=sessionUser(role);if(u)addLog(u,'Logout',`${u.name} logged out of the ${role} portal.`);setSession(role,null);
+  const next=ROLES.find(r=>sessionUser(r));
+  if(next){openPortal(role===activePortal?next:activePortal);toast(`${PORTALS[role].name} portal signed out. Your other portals stay active.`)}else{showLanding();toast('Logged out successfully.')}}
+function logoutAll(){stopCamera();ROLES.forEach(r=>{const u=sessionUser(r);if(u)addLog(u,'Logout',`${u.name} logged out.`)});DB.set('sistec_sessions',{});showLanding();toast('Signed out of all portals.')}
+async function changePassword(ev){ev.preventDefault();const user=currentUser();if(await hashPw($('oldPw').value,user.salt)!==user.hash)return toast('Current password is incorrect.');
+  const users=getUsers();const salt=uid();const hash=await hashPw($('newPw').value,salt);const me=users.find(u=>u.id===user.id);me.salt=salt;me.hash=hash;saveUsers(users);addLog(user,'Password Changed',`${user.name} changed their password.`);toast('Password updated for this portal.')}
+
+/* ---------- ONE registration form for all 3 portals ---------- */
+const REGFORM=`<form id="regForm" class="mt-6 space-y-4 hidden" onsubmit="handleRegister(event)">
+ <h3 class="font-extrabold text-2xl text-sistec-navy">Register for a portal</h3>
+ <p class="text-sm text-slate-500">Choose <b>one portal</b>. Each portal is a completely separate account with its own email, password and profile — Student, Faculty and Guard never share details.</p>
+ <div class="grid sm:grid-cols-2 gap-4"><div><label class="label">Email *</label><input id="rgEmail" type="email" required class="input" placeholder="you@sistec.ac.in"></div><div><label class="label">Password * (min 8)</label><input id="rgPassword" type="password" required minlength="8" class="input"></div></div>
+ <div class="grid grid-cols-3 gap-2" id="rgRoles"><label class="rgrole"><input type="radio" name="rgRole" value="student" onchange="rgToggle()"><span class="text-2xl">🎓</span><b>Student</b><small>Apply &amp; track</small></label><label class="rgrole"><input type="radio" name="rgRole" value="faculty" onchange="rgToggle()"><span class="text-2xl">👩‍🏫</span><b>Faculty</b><small>TG / HOD</small></label><label class="rgrole"><input type="radio" name="rgRole" value="guard" onchange="rgToggle()"><span class="text-2xl">🛡️</span><b>Guard</b><small>Scan &amp; exit</small></label></div>
+ <div id="rgNote" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-3 text-sm text-blue-900"></div>
+ <div id="rgStudent" class="rgsec hidden"><p class="rgsec-h">🎓 Student portal profile</p><div class="grid sm:grid-cols-3 gap-4">
+  <div class="sm:col-span-3"><label class="label">Student Full Name *</label><input id="rgSName" class="input" placeholder="As per college records"></div>
+  <div><label class="label">Enrollment No. *</label><input id="rgEnr" class="input" placeholder="0123AB4567"></div><div><label class="label">Department</label><select id="rgDept" class="input">${DEPTS.map(d=>`<option>${d}</option>`).join('')}</select></div><div><label class="label">Semester</label><select id="rgSem" class="input">${[1,2,3,4,5,6,7,8].map(d=>`<option>${d}</option>`).join('')}</select></div>
+  <div class="sm:col-span-3"><label class="label">Student Photograph * (for gate verification)</label><div class="flex items-center gap-4"><img id="rgSPrev" class="w-16 h-20 object-cover rounded-xl border bg-sistec-sky" alt=""><input id="rgSPhoto" type="file" accept="image/*" class="text-sm"></div></div></div></div>
+ <div id="rgFaculty" class="rgsec f hidden"><p class="rgsec-h">👩‍🏫 Faculty portal profile</p><div class="grid sm:grid-cols-2 gap-4">
+  <div class="sm:col-span-2"><label class="label">Faculty Full Name *</label><input id="rgFName" class="input"></div>
+  <div><label class="label">Department you handle</label><select id="rgFDept" class="input">${DEPTS.map(d=>`<option>${d}</option>`).join('')}</select></div><div><label class="label">Designation</label><select id="rgDesig" class="input"><option>Teacher Guardian (TG)</option><option>HOD</option><option>Faculty</option></select></div>
+  <div class="sm:col-span-2"><label class="label">Faculty Photograph (optional)</label><div class="flex items-center gap-4"><img id="rgFPrev" class="w-16 h-20 object-cover rounded-xl border bg-sistec-sky" alt=""><input id="rgFPhoto" type="file" accept="image/*" class="text-sm"></div></div>
+  <div id="rgInvFW" class="sm:col-span-2 hidden"><label class="label">Faculty invite code *</label><input id="rgInvF" class="input font-mono" placeholder="SISTEC-XXXX-XXXX"></div></div></div>
+ <div id="rgGuard" class="rgsec g hidden"><p class="rgsec-h">🛡️ Security Guard portal profile</p><div class="grid gap-4">
+  <div><label class="label">Guard Full Name *</label><input id="rgGName" class="input"></div>
+  <div><label class="label">Guard Photograph (optional)</label><div class="flex items-center gap-4"><img id="rgGPrev" class="w-16 h-20 object-cover rounded-xl border bg-sistec-sky" alt=""><input id="rgGPhoto" type="file" accept="image/*" class="text-sm"></div></div>
+  <div id="rgInvGW" class="hidden"><label class="label">Guard invite code *</label><input id="rgInvG" class="input font-mono" placeholder="SISTEC-XXXX-XXXX"></div></div></div>
+ <button class="btn-primary w-full">Register &amp; open my portal →</button>
+ <p class="text-xs text-slate-500">Faculty and guard portals need an institutional invite code (the first institutional account is the founding one). Portals stay separate but connected: students apply, their department faculty approve, guards verify at the gate.</p></form>`;
+const rgPh={student:'',faculty:'',guard:''};
+function setRoleChecks(list){document.querySelectorAll('#rgRoles input').forEach(i=>i.checked=list.includes(i.value));rgToggle()}
+function rgToggle(){const r=[...document.querySelectorAll('#rgRoles input:checked')].map(i=>i.value);const inst=getUsers().some(u=>u.role!=='student');
+  $('rgStudent').classList.toggle('hidden',!r.includes('student'));$('rgFaculty').classList.toggle('hidden',!r.includes('faculty'));$('rgGuard').classList.toggle('hidden',!r.includes('guard'));
+  $('rgInvFW').classList.toggle('hidden',!inst);$('rgInvGW').classList.toggle('hidden',!inst);
+  const n=$('rgNote');const need=r.includes('faculty')||r.includes('guard');n.classList.toggle('hidden',!need);
+  n.innerHTML=inst?'<b>Institutional authorisation:</b> ask an authorised faculty member for an invite code from their <i>Invite Codes</i> page.':'<b>Founding setup:</b> no faculty/guard accounts exist yet, so this registration becomes the founding institutional account — no invite code needed.'}
+async function handleRegister(ev){ev.preventDefault();authMsg('','');
+  const sel=document.querySelector('#rgRoles input:checked');if(!sel)return authMsg('Please choose the portal you want to register for.');const r=sel.value;
+  const email=$('rgEmail').value.trim().toLowerCase(),pw=$('rgPassword').value;if(!email||pw.length<8)return authMsg('Email and a password of at least 8 characters are required.');
+  const name=({student:$('rgSName'),faculty:$('rgFName'),guard:$('rgGName')})[r].value.trim();if(!name)return authMsg('Please enter your full name.');
+  const users=getUsers();if(users.some(u=>u.email===email&&u.role===r))return authMsg(`This email is already registered in the ${PORTALS[r].name} portal. Please login instead.`);
+  const extra={};
+  if(r==='student'){const enr=$('rgEnr').value.trim().toUpperCase();if(!enr)return authMsg('Enrollment number is required.');if(!rgPh.student)return authMsg('Student photograph is required for gate verification.');
+    if(users.some(u=>u.role==='student'&&u.enrollment===enr))return authMsg('An account with this enrollment number already exists.');
+    Object.assign(extra,{enrollment:enr,dept:$('rgDept').value,sem:$('rgSem').value,verified:false,verifiedBy:null,verifiedAt:null})}
+  const instExists=users.some(u=>u.role!=='student');
+  if(r!=='student'){if(instExists){const code=(r==='faculty'?$('rgInvF'):$('rgInvG')).value.trim().toUpperCase();if(!code)return authMsg('An institutional invite code is required for this portal.');
+      const invites=getInvites();const inv=invites.find(i=>i.code===code&&!i.used&&i.role===r);if(!inv)return authMsg(`Invalid or already-used ${r} invite code.`);inv.used=true;inv.usedBy=email;inv.usedAt=Date.now();saveInvites(invites)}
+    Object.assign(extra,r==='faculty'?{enrollment:'—',dept:$('rgFDept').value,sem:'—',designation:$('rgDesig').value,verified:true,founding:!instExists}:{enrollment:'—',dept:'Security',sem:'—',designation:'Security Guard',verified:true,founding:!instExists})}
+  const salt=uid(),hash=await hashPw(pw,salt);
+  const b=Object.assign({id:uid(),role:r,name,email,salt,hash,photo:rgPh[r]||'',createdAt:Date.now()},extra);
+  users.push(b);saveUsers(users);addLog(b,'Account Created',`${PORTALS[r].name} portal account created for ${name}.`);
+  if(r==='student')getUsers().filter(u=>u.role==='faculty'&&u.dept===b.dept).forEach(f=>notify(f.id,`🆕 New student ${name} (${b.enrollment}) registered in ${b.dept} and awaits identity verification.`));
+  if(r==='faculty'){const pend=getApps().filter(a=>a.dept===b.dept&&a.status==='PENDING').length,unv=getUsers().filter(u=>u.role==='student'&&!u.verified&&u.dept===b.dept).length;
+    notify(b.id,`🏫 Welcome to the ${b.dept} department. ${pend} pending application(s) and ${unv} student(s) awaiting verification are waiting for you.`)}
+  setSession(r,b.id);rgPh[r]='';$('regForm').reset();['rgSPrev','rgFPrev','rgGPrev'].forEach(i=>$(i).removeAttribute('src'));rgToggle();
+  toast(`Welcome, ${name}! Your ${PORTALS[r].name} portal is open.`);openPortal(r,r==='student'?'profile':r==='guard'?'scanner':'dashboard')}
+function goRegister(role){openAuth('register');setRoleChecks([role])}
+function setAuthTab(tab){if(tab==='register-student'||tab==='register-inst')tab='register';if(tab!=='register')tab='login';if(tab==='register'&&!document.querySelector('#rgRoles input:checked'))document.querySelector('#rgRoles input').checked=true;
+  document.querySelectorAll('#authTabs .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('loginForm').classList.toggle('hidden',tab!=='login');$('regForm').classList.toggle('hidden',tab!=='register');
+  $('studentRegForm').classList.add('hidden');$('instRegForm').classList.add('hidden');authMsg('','');rgToggle()}
+
+/* ---------- REAL camera QR scanner (getUserMedia + jsQR) ---------- */
+let camStream=null,camRAF=0,camHTML='',camCls='';
+async function startCamera(){
+  try{await stopCamera();
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return toast('Camera needs https:// or localhost. Use image upload or manual token for now.');
+    if(typeof jsQR==='undefined')return toast('QR decoder not loaded (check internet). Use manual token entry.');
+    const box=$('qrReader');if(!box)return;
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    camHTML=box.innerHTML;camCls=box.className;box.className='cam-wrap w-full';
+    box.innerHTML='<video id="camVideo" playsinline muted autoplay></video><canvas id="camCanvas" class="hidden"></canvas>';
+    const v=$('camVideo');v.srcObject=camStream;await v.play();const c=$('camCanvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+    const tick=()=>{if(!camStream)return;
+      if(v.readyState>=2&&v.videoWidth){const sc=Math.min(1,640/v.videoWidth);c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);ctx.drawImage(v,0,0,c.width,c.height);
+        const d=ctx.getImageData(0,0,c.width,c.height);const code=jsQR(d.data,d.width,d.height,{inversionAttempts:'dontInvert'});
+        if(code&&code.data){const t=code.data;stopCamera();if(navigator.vibrate)navigator.vibrate(120);evaluateScan(t);return}}
+      camRAF=requestAnimationFrame(tick)};
+    camRAF=requestAnimationFrame(tick);toast('Camera on — hold the QR inside the frame.');
+  }catch(e){await stopCamera();toast(e&&e.name==='NotAllowedError'?'Camera permission denied. Allow camera access for this page and try again.':'Camera unavailable here. Use image upload or manual token entry.')}}
+async function stopCamera(){cancelAnimationFrame(camRAF);if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
+  const box=$('qrReader');if(box&&$('camVideo')){box.innerHTML=camHTML;box.className=camCls}}
+
+/* ---------- scan result: student details + approving faculty ---------- */
+function resultHTML(a,result){
+  if(!a)return `<div class="bg-red-50 border-2 border-red-300 rounded-2xl p-6 text-center"><p class="text-4xl">✕</p><p class="font-extrabold text-red-700 text-2xl mt-2">INVALID</p><p class="text-sm text-slate-600 mt-1">This QR is not recognised. Do not allow exit.</p></div>`;
+  const S={VALID:['bg-green-50 border-green-400','✓','Approved and within the 30-minute window. Compare the photograph with the person in front of you.'],EXPIRED:['bg-orange-50 border-orange-300','⌛','The 30-minute validity has ended. Do not allow exit.'],'ALREADY USED':['bg-blue-50 border-blue-300','↩','Exit already confirmed. This QR can never be used again.'],CANCELLED:['bg-slate-50 border-slate-300','⊘','This pass was cancelled by the student.'],INVALID:['bg-red-50 border-red-300','✕','This application is not approved. Do not allow exit.']};
+  const [cls,ic,msg]=S[result]||S.INVALID;const ap=a.approverId?getUsers().find(u=>u.id===a.approverId):null,st=getUsers().find(u=>u.id===a.studentId);
+  const row=(l,v)=>`<div class="bg-sistec-sky rounded-xl p-3"><p class="text-[10px] font-extrabold tracking-wider text-slate-500">${l}</p><p class="font-bold text-sm text-sistec-navy break-words">${v}</p></div>`;
+  const who=a.status==='REJECTED'?'REJECTED BY':'APPROVED BY';
+  return `<div class="border-2 ${cls} rounded-2xl p-5">
+   <div class="text-center"><span class="text-4xl">${ic}</span><p class="font-extrabold text-3xl mt-1">${result}</p><p class="text-sm text-slate-600 mt-1">${msg}</p></div>
+   <div class="bg-white rounded-2xl border border-blue-100 p-4 mt-4"><p class="text-[10px] font-extrabold tracking-widest text-sistec-royal mb-3">🎓 STUDENT DETAILS</p>
+    <div class="flex gap-4 items-start">${a.studentPhoto?`<img src="${a.studentPhoto}" class="w-28 h-32 object-cover rounded-xl border-4 border-white shadow shrink-0" alt="Student">`:avatarHTML({name:a.studentName},'w-28 h-32')}
+     <div class="min-w-0"><p class="font-extrabold text-xl text-sistec-navy leading-tight">${esc(a.studentName)}</p><p class="text-sm text-slate-600 mt-1">Enrollment: <b>${esc(a.enrollment)}</b></p><p class="text-sm text-slate-600">Department: <b>${esc(a.dept)}</b> • Semester <b>${esc(a.sem)}</b></p>
+     ${st?`<p class="text-sm text-slate-600 break-all">${esc(st.email)}</p><p class="mt-2">${st.verified?'<span class="badge b-approved">✓ Identity verified'+(st.verifiedBy?' by '+esc(st.verifiedBy):'')+'</span>':'<span class="badge b-pending">⏳ Identity not yet verified</span>'}</p>`:''}</div></div>
+    <div class="grid grid-cols-2 gap-2 mt-4">${row('LEAVE DATE',fmtD(a.leaveDate))}${row('TIME WINDOW',esc(a.fromTime)+' – '+esc(a.toTime))}<div class="col-span-2">${row('REASON',esc(a.reason)+(a.destination?' • '+esc(a.destination):''))}</div></div></div>
+   <div class="bg-white rounded-2xl border border-blue-100 p-4 mt-3"><p class="text-[10px] font-extrabold tracking-widest text-sistec-royal mb-3">👩‍🏫 ${who} (FACULTY)</p>
+    ${a.approverName?`<div class="flex gap-3 items-center">${ap?avatarHTML(ap,'w-14 h-16'):''}<div class="min-w-0"><p class="font-extrabold text-lg text-sistec-navy">${esc(a.approverName)}</p><p class="text-sm text-slate-600">${esc(a.approverDesig||'Faculty')}${ap?' • '+esc(ap.dept)+' Department':''}</p>${ap?`<p class="text-xs text-slate-500 break-all">${esc(ap.email)}</p>`:''}</div></div>
+     <div class="grid grid-cols-2 gap-2 mt-3">${row(a.status==='REJECTED'?'REJECTED AT':'APPROVED AT',fmtDT(a.approvedAt))}${row('VALID UNTIL',fmtDT(a.expiresAt))}</div>`:'<p class="text-sm text-slate-500">No faculty decision recorded yet for this application.</p>'}
+    ${result==='VALID'?`<p class="mt-3 text-center text-sm">Remaining validity <b class="font-mono text-2xl text-sistec-navy" data-countdown="${a.id}">${remainText(a)}</b></p>`:''}</div>
+   <p class="text-[11px] font-mono text-slate-400 mt-3 text-center">Token ${esc(a.qrToken||'—')}</p>
+   ${result==='VALID'?`<label class="flex items-start gap-3 bg-white rounded-xl p-4 mt-4 cursor-pointer border border-green-200"><input type="checkbox" id="photoMatch" class="mt-1 w-5 h-5" onchange="$('confirmExitBtn').disabled=!this.checked"><span class="text-sm font-semibold">I have compared the registered photograph with the person physically present and confirmed it is the same student.</span></label>
+   <button id="confirmExitBtn" disabled onclick="confirmExit()" class="btn-green w-full mt-4 !py-4 text-lg disabled:opacity-40">🚪 CONFIRM EXIT</button><p class="text-xs text-slate-500 text-center mt-2">Only pressing CONFIRM EXIT records the exit — with exact time and your identity as guard.</p>`:''}
+   ${result==='ALREADY USED'&&a.exitAt?`<p class="text-sm text-center mt-4 bg-white rounded-xl p-3">Exit recorded on <b>${fmtDT(a.exitAt)}</b> by Guard <b>${esc(a.exitGuardName)}</b>.</p>`:''}</div>`}
+
+/* ---------- REAL downloads of the approved QR gatepass ---------- */
+function loadImg(src){return new Promise(res=>{if(!src)return res(null);const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src})}
+function qrCanvas(a,size){const d=document.createElement('div');new QRCode(d,{text:`SISTEC_GATEPASS|${a.qrToken}|${a.id}`,width:size,height:size,colorDark:'#071A4D',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});return d.querySelector('canvas')}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function wrapTxt(x,t,X,Y,maxW,lh,maxLines){const words=String(t).split(' ');let line='',n=0;for(const w of words){const test=line?line+' '+w:w;if(x.measureText(test).width>maxW&&line){x.fillText(line,X,Y);Y+=lh;line=w;if(++n>=maxLines-1)break}else line=test}x.fillText(line,X,Y);return Y+lh}
+async function buildPassCanvas(a){const W=900,H=1300,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#071A4D');g.addColorStop(.55,'#0A2E7A');g.addColorStop(1,'#1353D6');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#fff';x.font='800 46px Arial';x.fillText('SISTec Digital Gatepass',60,95);x.font='600 22px Arial';x.globalAlpha=.8;x.fillText('GANDHI NAGAR & RATIBAD, BHOPAL',60,132);x.globalAlpha=1;
+  rr(x,660,60,180,52,26);x.fillStyle='#DCFCE7';x.fill();x.fillStyle='#166534';x.font='800 24px Arial';x.textAlign='center';x.fillText('● APPROVED',750,95);x.textAlign='left';
+  const img=await loadImg(a.studentPhoto);x.save();rr(x,60,185,230,290,26);x.clip();if(img)x.drawImage(img,60,185,230,290);else{x.fillStyle='rgba(255,255,255,.2)';x.fillRect(60,185,230,290)}x.restore();
+  x.fillStyle='#fff';x.font='800 44px Arial';let y=wrapTxt(x,a.studentName,330,235,510,50,2);
+  x.font='600 26px Arial';x.fillText(a.enrollment,330,y+8);x.fillText(`${a.dept} • Semester ${a.sem}`,330,y+46);x.fillText(`Leave: ${fmtD(a.leaveDate)}  ${a.fromTime}–${a.toTime}`,330,y+84);
+  x.font='500 24px Arial';x.globalAlpha=.9;wrapTxt(x,'Reason: '+a.reason,330,y+128,510,32,3);x.globalAlpha=1;
+  rr(x,60,510,780,150,22);x.fillStyle='rgba(255,255,255,.12)';x.fill();x.fillStyle='#bfdbfe';x.font='800 20px Arial';x.fillText('APPROVED BY',90,552);
+  x.fillStyle='#fff';x.font='800 32px Arial';x.fillText(`${a.approverName}`,90,596);x.font='500 22px Arial';x.fillText(`${a.approverDesig||'Faculty'} • ${fmtDT(a.approvedAt)}`,90,632);
+  const qs=380;rr(x,(W-qs-60)/2,690,qs+60,qs+60,28);x.fillStyle='#fff';x.fill();x.drawImage(qrCanvas(a,qs),(W-qs)/2,720,qs,qs);
+  x.textAlign='center';x.fillStyle='#fff';x.font='800 28px monospace';x.fillText(a.qrToken,W/2,1160);
+  x.font='700 26px Arial';x.fillStyle='#fde68a';x.fillText(`VALID UNTIL ${fmtDT(a.expiresAt)}`,W/2,1210);
+  x.font='500 20px Arial';x.fillStyle='#bfdbfe';x.fillText('One-time use • Valid 30 minutes from approval • Show this at the gate',W/2,1255);return c}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+async function downloadGatepass(id,quiet){const a=getApps().find(z=>z.id===id);if(!a||!a.qrToken)return;const b=await toBlob(await buildPassCanvas(a));const n=`SISTec-Gatepass-${a.enrollment}-${a.leaveDate}.png`;saveBlob(b,n);toast(quiet?`📥 Approved! Gatepass QR saved to your Downloads/Gallery as ${n}`:`Downloaded ${n}`)}
+async function downloadQROnly(id){const a=getApps().find(z=>z.id===id);if(!a||!a.qrToken)return;const q=qrCanvas(a,520),c=document.createElement('canvas');c.width=c.height=640;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,640,640);x.drawImage(q,60,60,520,520);const n=`SISTec-QR-${a.enrollment}-${a.leaveDate}.png`;saveBlob(await toBlob(c),n);toast(`Downloaded ${n}`)}
+async function shareToGallery(id){const a=getApps().find(z=>z.id===id);if(!a||!a.qrToken)return;const b=await toBlob(await buildPassCanvas(a));const f=new File([b],`SISTec-Gatepass-${a.enrollment}.png`,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'SISTec Gatepass'})}catch(e){}}else{saveBlob(b,f.name);toast('Saved to Downloads (open it from your gallery / files).')}}
+const _gp=gatepassHTML;gatepassHTML=function(a){return _gp(a)+(a.qrToken&&a.status==='APPROVED'?`<div class="flex flex-wrap gap-2 mt-3"><button onclick="downloadGatepass('${a.id}')" class="btn-green !py-2.5 text-sm">⬇ Download Gatepass (PNG)</button><button onclick="downloadQROnly('${a.id}')" class="btn-outline !py-2.5 text-sm">⬇ QR only</button><button onclick="shareToGallery('${a.id}')" class="btn-outline !py-2.5 text-sm">📲 Save to Gallery</button></div>`:'')};
+function autoSavePasses(){const su=sessionUser('student');if(!su)return;const fl=DB.get('sistec_dlflag',{});let ch=false;
+  getApps().filter(a=>a.studentId===su.id&&a.status==='APPROVED'&&a.qrToken&&a.expiresAt>Date.now()&&!fl[a.id]).forEach(a=>{fl[a.id]=Date.now();ch=true;downloadGatepass(a.id,true)});
+  if(ch)DB.set('sistec_dlflag',fl)}
+
+/* ---------- live engine ---------- */
+function liveToast(role,msg){const p=PORTALS[role];const t=document.createElement('div');t.className='toast live-toast';
+  t.innerHTML=`<span class="lt-ic">${p.icon}</span><div><p class="lt-h">${p.name} portal · live</p><p class="lt-m">${esc(msg)}</p></div>`;
+  t.onclick=()=>{setPanel2(role);t.remove()};$('toasts').appendChild(t);setTimeout(()=>t.remove(),6500)}
+function setPanel2(role){panelBy[role]='notifications';openPortal(role)}
+function liveSync(){
+  const roleOf={};ROLES.forEach(r=>{const u=sessionUser(r);if(u)roleOf[u.id]=r});
+  getLogs().slice().reverse().forEach(l=>{if(!knownLogs.has(l.id)){knownLogs.add(l.id);if(l.isNotif&&roleOf[l.userId])liveToast(roleOf[l.userId],l.details)}});
+  autoSavePasses();
+  if(!$('landingView').classList.contains('hidden'))syncLanding();
+  if($('appView').classList.contains('hidden'))return;
+  if(!anySession()){showLanding();return}
+  softRefresh()}
+function softRefresh(){const act=document.activeElement;const typing=act&&$('appMain').contains(act)&&/INPUT|TEXTAREA|SELECT/.test(act.tagName);
+  const u=currentUser();markRead();renderPortalBar();renderSidebar();
+  if(!u){renderMissingPortal(activePortal);return}
+  const locked=['apply','profile','invites'].includes(currentPanel)||(activePortal==='guard'&&currentPanel==='scanner');
+  if(typing||locked||!$('modalWrap').classList.contains('hidden'))return;
+  renderAppMain(u)}
+
+/* ---------- landing / auth glue ---------- */
+function syncLanding(){const has=anySession();document.querySelectorAll('[data-loginbtn]').forEach(b=>{b.textContent=has?'Open Portals':'Login';b.setAttribute('onclick',has?'resumeApp()':"openAuth('login')")})}
+function backFromAuth(){anySession()?resumeApp():showLanding()}
+const _sl=showLanding;showLanding=function(){stopCamera();_sl();syncLanding()};
+const _oa=openAuth;openAuth=function(t){_oa(t);
+  if(t&&t.startsWith('login-'))setLoginRole(t.slice(6));else if(t==='login')setLoginRole(anySession()?activePortal:loginRole);
+  if(t==='register-student')setRoleChecks(['student']);else if(t==='register-inst')setRoleChecks(['faculty']);
+  document.querySelectorAll('#authView button').forEach(b=>{const o=b.getAttribute('onclick')||'';if(o.includes('showLanding')||o.includes('backFromAuth')){b.setAttribute('onclick','backFromAuth()');b.textContent=anySession()?'← Back to Portals':'← Back to Home'}})};
+
+/* ---------- DEPARTMENT-WISE ROUTING: a student belongs only to the faculty of the same department ---------- */
+let logScope=null;const _gl=getLogs;getLogs=function(){const l=_gl();return logScope?l.filter(logScope):l};
+function deptFaculty(d){return getUsers().filter(u=>u.role==='faculty'&&u.dept===d)}
+function deptBanner(user){let h='';
+  if(user.role==='student'&&['apply','dashboard'].includes(currentPanel)){const f=deptFaculty(user.dept);
+    h=f.length?`<div class="dept-note ok">🏫 <b>${esc(user.dept)} Department</b> — your leave requests go only to your department faculty: <b>${f.map(x=>esc(x.name)).join(', ')}</b>.</div>`
+      :`<div class="dept-note warn">⚠️ No <b>${esc(user.dept)}</b> faculty is registered yet. Your request will wait and appear automatically when a ${esc(user.dept)} faculty member registers.</div>`}
+  else if(user.role==='faculty'&&['dashboard','pending','reviewed','verify','activity'].includes(currentPanel))
+    h=`<div class="dept-note ok">🏫 <b>${esc(user.dept)} Department</b> — you see and approve only ${esc(user.dept)} students and their requests. Other departments are handled by their own faculty.</div>`;
+  return h}
+const PANELS={
+ 'faculty:profile':(u,m)=>{m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy mb-4">👤 Faculty Profile</h2><div class="grid lg:grid-cols-2 gap-5"><div class="card p-6"><div class="flex gap-5 items-center">${avatarHTML(u,'w-24 h-28')}<div><p class="font-extrabold text-lg">${esc(u.name)}</p><p class="text-sm text-slate-500">${esc(u.designation||'Faculty')} • ${esc(u.dept)} Department</p><p class="text-sm text-slate-500 break-all">${esc(u.email)}</p><label class="btn-outline !py-2 text-sm cursor-pointer inline-block mt-3">Change photo<input type="file" accept="image/*" class="hidden" onchange="updateOwnPhoto(this)"></label></div></div><p class="text-xs text-slate-500 mt-4">This is your separate faculty profile. Your student or guard profile (if any) is kept apart.</p></div>
+  <div class="card p-6"><h3 class="font-extrabold mb-3">Change password</h3><form onsubmit="changePassword(event)" class="space-y-3"><input id="oldPw" type="password" required class="input" placeholder="Current password"><input id="newPw" type="password" required minlength="8" class="input" placeholder="New password (min 8)"><button class="btn-primary w-full">Update password</button></form></div></div>`},
+ 'faculty:students':(u,m)=>{const ss=getUsers().filter(x=>x.role==='student'&&x.dept===u.dept).sort((a,b)=>a.name.localeCompare(b.name));const apps=getApps();
+  m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy">🎓 ${esc(u.dept)} Department Students</h2><p class="text-sm text-slate-500 mb-4">${ss.length} registered · ${ss.filter(s=>s.verified).length} verified</p><div class="card p-4">${ss.length?ss.map(s=>`<div class="flex gap-4 items-center border-b border-blue-50 py-3">${avatarHTML(s,'w-14 h-16')}<div class="flex-1 min-w-0"><p class="font-extrabold">${esc(s.name)}</p><p class="text-sm text-slate-500 break-all">${esc(s.enrollment)} • Sem ${esc(s.sem)} • ${esc(s.email)}</p><p class="text-xs text-slate-400">${apps.filter(a=>a.studentId===s.id).length} application(s)</p></div>${s.verified?'<span class="badge b-approved">✓ Verified</span>':`<button onclick="verifyStudent('${s.id}')" class="btn-outline !py-2 text-sm">Verify</button>`}</div>`).join(''):'<p class="text-sm text-slate-500 p-4">No students from your department have registered yet.</p>'}</div>`},
+ 'student:faculty':(u,m)=>{const f=deptFaculty(u.dept);m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy">👩‍🏫 ${esc(u.dept)} Department Faculty</h2><p class="text-sm text-slate-500 mb-4">Your leave requests are reviewed only by these faculty members.</p><div class="card p-4">${f.length?f.map(x=>`<div class="flex gap-4 items-center border-b border-blue-50 py-3">${avatarHTML(x,'w-14 h-16')}<div class="min-w-0"><p class="font-extrabold">${esc(x.name)}</p><p class="text-sm text-slate-500">${esc(x.designation||'Faculty')} • ${esc(x.dept)}</p><p class="text-xs text-slate-400 break-all">${esc(x.email)}</p></div></div>`).join(''):'<p class="text-sm text-slate-500 p-4">No faculty from your department has registered yet.</p>'}</div>`},
+ 'guard:passes':(u,m)=>{const L=getApps().filter(a=>a.status==='APPROVED'&&a.expiresAt>Date.now());m.innerHTML=`<h2 class="text-2xl font-extrabold text-sistec-navy">🎫 Active Passes</h2><p class="text-sm text-slate-500 mb-4">Approved gatepasses that are still valid — students who may arrive at the gate.</p><div class="card p-4">${L.length?L.map(a=>`<div class="flex gap-4 items-center border-b border-blue-50 py-3">${a.studentPhoto?`<img src="${a.studentPhoto}" class="w-14 h-16 object-cover rounded-xl border" alt="">`:avatarHTML({name:a.studentName},'w-14 h-16')}<div class="flex-1 min-w-0"><p class="font-extrabold">${esc(a.studentName)}</p><p class="text-sm text-slate-500">${esc(a.enrollment)} • ${esc(a.dept)} • Sem ${esc(a.sem)}</p><p class="text-xs text-slate-400">Approved by ${esc(a.approverName)} (${esc(a.approverDesig||'Faculty')}) • ${esc(a.fromTime)}–${esc(a.toTime)}</p></div><span class="font-mono font-extrabold text-sistec-navy" data-countdown="${a.id}">${remainText(a)}</span></div>`).join(''):'<p class="text-sm text-slate-500 p-4">No valid passes right now.</p>'}</div>`}
+};
+function updateOwnPhoto(inp){const f=inp.files[0];if(!f)return;compressPhoto(f,d=>{const us=getUsers();const me=us.find(x=>x.id===currentUser().id);me.photo=d;saveUsers(us);addLog(me,'Photo Updated',`${me.name} updated their profile photo.`);toast('Photo updated.');refreshShell()})}
+const _ram2=renderAppMain;renderAppMain=function(user){
+  if(user.role==='faculty'&&currentPanel==='activity'){const ids=new Set(getUsers().filter(u=>u.dept===user.dept).map(u=>u.id));const aids=new Set(getApps().filter(a=>a.dept===user.dept).map(a=>a.id));
+    logScope=l=>l.userId===user.id||ids.has(l.userId)||(l.appId&&aids.has(l.appId));try{_ram2(user)}finally{logScope=null}}
+  else if(PANELS[user.role+':'+currentPanel]){checkExpiries();PANELS[user.role+':'+currentPanel](user,$('appMain'))}
+  else _ram2(user);
+  const b=deptBanner(user);const m=$('appMain');if(b&&m&&currentPanel!=='notifications')m.insertAdjacentHTML('afterbegin',b)};
+const _d2=decideApp;decideApp=function(id,approve){const me=currentUser(),a=getApps().find(x=>x.id===id);
+  if(a&&(!me||me.role!=='faculty'||me.dept!==a.dept))return toast(`Only a ${a.dept} department faculty member can review this ${a.dept} student's application.`);_d2(id,approve)};
+const _vs2=verifyStudent;verifyStudent=function(sid){const me=currentUser(),s=getUsers().find(u=>u.id===sid);if(s&&(!me||me.role!=='faculty'||me.dept!==s.dept))return toast(`Only ${s.dept} department faculty can verify this student.`);_vs2(sid)};
+const _dv2=doVerifyStudent;doVerifyStudent=function(sid){const me=currentUser(),s=getUsers().find(u=>u.id===sid);if(s&&(!me||me.role!=='faculty'||me.dept!==s.dept))return toast(`Only ${s.dept} department faculty can verify this student.`);_dv2(sid)};
+const _oad=openAppDetail;openAppDetail=function(id){const me=currentUser(),a=getApps().find(x=>x.id===id);if(a&&me&&me.role==='faculty'&&me.dept!==a.dept)return toast('This application belongs to another department.');_oad(id)};
+
+(function init3(){
+  const old=DB.get('sistec_session',null);if(old){const u=getUsers().find(x=>x.id===old);if(u&&!getSessions()[u.role])setSession(u.role,u.id);DB.set('sistec_session',null)}
+  try{const a=sessionStorage.getItem('sistec_active');if(ROLES.includes(a))activePortal=a}catch(e){}
+  document.querySelectorAll('#landingView header button').forEach(b=>{if(b.getAttribute('onclick')==="openAuth('login')")b.setAttribute('data-loginbtn','1')});
+  const hdr=document.querySelector('#appView header');const bar=document.createElement('div');bar.id='portalBar';bar.className='portal-bar lg:hidden';hdr.appendChild(bar);
+  $('appUserChip').insertAdjacentHTML('beforebegin','<span class="live-pill hidden md:inline-flex"><span class="live-dot"></span>LIVE SYNC</span>');
+  /* auth view: one login + one registration */
+  $('authTabs').innerHTML=`<button data-tab="login" onclick="setAuthTab('login')" class="tab-btn active flex-1">Login</button><button data-tab="register" onclick="setAuthTab('register')" class="tab-btn flex-1">Register</button>`;
+  $('studentRegForm').insertAdjacentHTML('beforebegin',REGFORM);
+  const lr=$('loginRole');if(lr&&lr.parentElement)lr.parentElement.style.display='none';
+  const lp=document.querySelector('#loginForm p');if(lp)lp.innerHTML='Choose a portal and sign in with that portal&rsquo;s own email &amp; password. Student, Faculty and Guard are separate accounts.';
+  const lh=document.querySelector('#loginForm p.text-center');if(lh)lh.innerHTML='New here? Open <b>Register</b> and choose the portal you need.';
+  [['rgSPhoto','rgSPrev','student'],['rgFPhoto','rgFPrev','faculty'],['rgGPhoto','rgGPrev','guard']].forEach(([i,pv,r])=>$(i).addEventListener('change',e=>{if(e.target.files[0])compressPhoto(e.target.files[0],d=>{rgPh[r]=d;$(pv).src=d})}));
+  const lf=$('loginForm');lf.insertAdjacentHTML('afterbegin',`<div><label class="label">Login to which portal?</label><div class="grid grid-cols-3 gap-2" id="loginPortals">${ROLES.map(r=>`<label class="rgrole"><input type="radio" name="loginPortal" value="${r}" onchange="setLoginRole('${r}')"><span class="text-2xl">${PORTALS[r].icon}</span><b>${PORTALS[r].name}</b><small>${r==='student'?'Apply & track':r==='faculty'?'Approve (dept)':'Scan & exit'}</small></label>`).join('')}</div></div>`);
+  const btn=lf.querySelector('button:not([type=button])');if(btn)lf.appendChild(btn);
+  setLoginRole('student');
+  rgToggle();
+  getLogs().forEach(l=>knownLogs.add(l.id));
+  if(anySession()){resumeApp();setTimeout(autoSavePasses,800)}else showLanding();
+})();
+</script>
+</body>
+</html>
